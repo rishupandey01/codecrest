@@ -46,21 +46,21 @@ const services = [
     number: "01",
     title: "Software Development",
     description:
-      "Codecrest Software Solutions specializes in custom software development, Build powerful and scalable software solutions according to your business requirements.",
+      "Codecrest Software Solutions specializes in custom software development. Build powerful and scalable software solutions according to your business requirements.",
     icon: "⌘",
   },
   {
     number: "02",
     title: "Android App Development",
     description:
-      "Codecrest Software Solutions specializes in Android app development, Developed powerful Android and OS applications with modern features and smooth performance.",
+      "Codecrest Software Solutions specializes in Android app development, building powerful applications with modern features and smooth performance.",
     icon: "▣",
   },
   {
     number: "03",
     title: "Web Development",
     description:
-      "Choose Codecrest Software solutions for top-notch web development services. We create modern, responsive and user-friendly websites to grow your business online.",
+      "Choose Codecrest Software Solutions for top-notch web development services. We create modern, responsive and user-friendly websites to grow your business online.",
     icon: "⌘",
   },
   {
@@ -128,95 +128,68 @@ export default function Home() {
         </nav>
       </header>
 
-      {/* Hero */}
-      <section id="home" className="relative isolate bg-slate-950 text-white">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_rgba(99,91,255,0.35),_transparent_55%)]" />
-        <div className="container grid min-h-[590px] items-center gap-12 py-20 lg:grid-cols-2 lg:py-24">
-          <div>
-            <p className="mb-6 inline-flex rounded-full border border-indigo-400/30 bg-indigo-400/10 px-4 py-2 text-sm font-semibold text-indigo-200">
+      {/* Professional HD Hero Banner */}
+      <section
+        id="home"
+        className="relative isolate min-h-[650px] overflow-hidden bg-slate-950 text-white md:min-h-[700px]"
+      >
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/codecrest-banner.png"
+            alt="Codecrest modern technology workspace"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
+
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/35" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/20" />
+
+        <div className="container relative z-20 flex min-h-[650px] items-center py-20 md:min-h-[700px]">
+          <div className="max-w-3xl">
+            <p className="mb-6 inline-flex rounded-full border border-indigo-400/40 bg-indigo-500/20 px-4 py-2 text-sm font-semibold text-indigo-200">
               Welcome To Codecrest Software Solutions
             </p>
 
-            <h1 className="max-w-2xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               Top Software Company in Lucknow for{" "}
-              <span className="text-indigo-400">Web, App & Digital Solutions</span>
+              <span className="text-indigo-400">
+                Web, App & Digital Solutions
+              </span>
             </h1>
 
-            <p className="mt-7 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-              Codecrest Software Solutions is a leader in software development
-              out of Lucknow which we present to you as a player in web
-              development, mobile app development, digital marketing, eCommerce
-              solutions, API integration, and custom software for startups,
-              businesses and enterprises. We help brands grow their digital
-              presence with scalable, secure and results oriented technology
-              solutions.
+            <p className="mt-7 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
+              Codecrest Software Solutions delivers modern web development,
+              mobile applications, digital marketing, eCommerce solutions,
+              API integration and custom software. We help businesses grow
+              with scalable, secure and reliable technology solutions.
             </p>
 
-            <div className="mt-9 flex flex-wrap gap-4">
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <a
                 href="#contact-form"
-                className="rounded-full bg-indigo-600 px-7 py-4 font-bold text-white transition hover:bg-indigo-500"
+                className="inline-flex items-center justify-center rounded-full bg-indigo-600 px-7 py-4 font-bold text-white transition hover:-translate-y-1 hover:bg-indigo-500"
               >
-                Get Started <span aria-hidden="true">↗</span>
+                Get Started ↗
               </a>
+
               <a
                 href="#about"
-                className="rounded-full border border-white/25 px-7 py-4 font-bold text-white transition hover:bg-white/10"
+                className="inline-flex items-center justify-center rounded-full border border-white/40 px-7 py-4 font-bold text-white transition hover:bg-white/10"
               >
                 Discover More
               </a>
             </div>
 
-            <div className="mt-12 flex items-center gap-4 border-t border-white/15 pt-7">
-              <span className="text-4xl font-extrabold text-indigo-400">2+</span>
-              <span className="text-sm leading-6 text-slate-300">
+            <div className="mt-12 flex items-center gap-4 border-t border-white/20 pt-7">
+              <span className="text-4xl font-extrabold text-indigo-400">
+                2+
+              </span>
+              <span className="text-sm leading-6 text-slate-200">
                 Years of Experience
               </span>
-            </div>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-lg">
-            <div className="absolute -inset-5 rounded-[40px] bg-indigo-500/20 blur-3xl" />
-            <div className="relative rounded-[32px] border border-white/15 bg-white/[0.07] p-5 shadow-2xl backdrop-blur sm:p-8">
-              <div className="rounded-2xl bg-white p-6 text-slate-900 sm:p-8">
-                <div className="mb-8 flex items-center justify-between">
-                  <div className="flex gap-2">
-                    <span className="h-3 w-3 rounded-full bg-red-400" />
-                    <span className="h-3 w-3 rounded-full bg-yellow-400" />
-                    <span className="h-3 w-3 rounded-full bg-green-400" />
-                  </div>
-                  <span className="text-xs font-semibold text-slate-400">CODECREST</span>
-                </div>
-
-                <div className="mb-6 rounded-2xl bg-indigo-50 p-6">
-                  <p className="text-sm font-semibold text-indigo-600">Codecrest Software Solutions</p>
-                  <h2 className="mt-3 text-2xl font-extrabold leading-tight">
-                    Innovative digital solutions for your business.
-                  </h2>
-                  <div className="mt-5 h-2 w-3/4 rounded-full bg-indigo-200" />
-                  <div className="mt-2 h-2 w-1/2 rounded-full bg-slate-200" />
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="rounded-xl bg-slate-50 p-4">
-                    <span className="text-2xl text-indigo-600">⌘</span>
-                    <p className="mt-2 text-sm font-bold">Software</p>
-                    <p className="text-xs text-slate-500">Development</p>
-                  </div>
-                  <div className="rounded-xl bg-slate-50 p-4">
-                    <span className="text-2xl text-indigo-600">▣</span>
-                    <p className="mt-2 text-sm font-bold">Web & Apps</p>
-                    <p className="text-xs text-slate-500">Digital Solutions</p>
-                  </div>
-                  <div className="col-span-2 rounded-xl bg-slate-950 p-5 text-white">
-                    <p className="text-xs text-indigo-300">OUR APPROACH</p>
-                    <p className="mt-2 text-lg font-bold">Build. Improve. Grow.</p>
-                    <div className="mt-4 h-1.5 rounded-full bg-white/15">
-                      <div className="h-1.5 w-3/4 rounded-full bg-indigo-400" />
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -233,12 +206,11 @@ export default function Home() {
               Innovative Solutions For A Changing World
             </h2>
             <p className="mt-6 leading-8 text-slate-600">
-              When in the field of software development in Lucknnow codecrest
-              Software Solutions stands out as the best. We have a team of very
-              skilled professionals with many years of experience what makes us
-              unique is our focus on custom made solutions that we tailor to
-              your individual requirements. We put quality first and our
-              deliverables go through extensive.
+              When in the field of software development in Lucknow, Codecrest
+              Software Solutions stands out. We have a team of skilled
+              professionals with experience in delivering custom-made
+              solutions tailored to individual requirements. We put quality
+              first and focus on reliable deliverables.
             </p>
 
             <div className="mt-9 grid gap-5 sm:grid-cols-2">
@@ -246,14 +218,14 @@ export default function Home() {
                 <span className="text-2xl text-indigo-600">◎</span>
                 <h3 className="mt-3 text-xl font-bold">Mission</h3>
                 <p className="mt-2 leading-7 text-slate-600">
-                  Deliver scalable digital products and software solutions
+                  Deliver scalable digital products and software solutions.
                 </p>
               </div>
               <div className="rounded-2xl border border-purple-100 bg-purple-50/70 p-6">
                 <span className="text-2xl text-purple-600">✧</span>
                 <h3 className="mt-3 text-xl font-bold">Vision</h3>
                 <p className="mt-2 leading-7 text-slate-600">
-                  Harness the power of digital for connecting clients
+                  Harness the power of digital technology to connect clients.
                 </p>
               </div>
             </div>
@@ -403,9 +375,8 @@ export default function Home() {
               className="h-12 w-auto rounded bg-white object-contain p-1"
             />
             <p className="mt-6 leading-7 text-slate-400">
-              We Codecrest Software Solutions, Established in 2024, we have
-              been providing quality training solutions and digital marketing
-              services for over 2 years.
+              Codecrest Software Solutions, established in 2024, provides
+              digital solutions and software services to help businesses grow.
             </p>
           </div>
 
@@ -446,7 +417,7 @@ export default function Home() {
           <div>
             <h3 className="text-lg font-bold">Newsletter</h3>
             <p className="mt-6 leading-7 text-slate-400">
-              Subscribe our newsletter to get our latest update & news.
+              Subscribe to our newsletter to get our latest updates and news.
             </p>
             <form className="mt-5 flex flex-col gap-3">
               <input
