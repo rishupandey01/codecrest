@@ -2,50 +2,105 @@
 import Image from "next/image";
 import ContactForm from "./ContactForm";
 
-const stats = [
-  { value: "2+", label: "Years of Experience" },
-  { value: "06", label: "Core Services" },
-  { value: "100%", label: "Quality Focus" },
-  { value: "24/7", label: "Client Support" },
-];
-
 const reasons = [
-  { number: "01", icon: "✦", title: "Expert Team", description: "Our skilled professionals bring creativity and technical expertise to every project." },
-  { number: "02", icon: "◇", title: "Custom Solutions", description: "We build solutions around your unique business goals and requirements." },
-  { number: "03", icon: "✓", title: "Quality First", description: "We focus on performance, reliability and quality at every stage." },
-  { number: "04", icon: "◎", title: "Client Focus", description: "Your vision and satisfaction remain at the centre of our process." },
-  { number: "05", icon: "↗", title: "On-Time Delivery", description: "A clear development process helps us deliver projects efficiently." },
-  { number: "06", icon: "∞", title: "Future Ready", description: "We create scalable digital products that can grow with your business." },
+  {
+    number: "01",
+    title: "Expertise and Experience",
+    description:
+      "Our skilled professionals have experience in delivering successful software projects.",
+  },
+  {
+    number: "02",
+    title: "Customized Solutions",
+    description:
+      "We tailor our services to your specific needs and business requirements.",
+  },
+  {
+    number: "03",
+    title: "Quality Focus",
+    description:
+      "Our quality-focused approach ensures reliable and professional deliverables.",
+  },
+  {
+    number: "04",
+    title: "Client-Centric Approach",
+    description:
+      "We prioritize your satisfaction and involve you throughout the development process.",
+  },
+  {
+    number: "05",
+    title: "Timely Delivery",
+    description:
+      "Our efficient project management helps ensure timely project completion.",
+  },
+  {
+    number: "06",
+    title: "Future Readiness",
+    description:
+      "Our solutions are designed to grow with your business and adapt to new technologies.",
+  },
 ];
 
 const services = [
-  { number: "01", icon: "⌘", title: "Software Development", description: "Custom software solutions designed to simplify workflows and improve business performance.", tag: "Custom Solutions" },
-  { number: "02", icon: "▣", title: "Android App Development", description: "Modern Android applications with smooth experiences, useful features and reliable performance.", tag: "Mobile Apps" },
-  { number: "03", icon: "🌐", title: "Web Development", description: "Fast, responsive and user-friendly websites that help your business grow online.", tag: "Web Experiences" },
-  { number: "04", icon: "✧", title: "UI/UX Design", description: "Clean and engaging digital interfaces designed around the needs of your users.", tag: "Creative Design" },
-  { number: "05", icon: "▤", title: "Database Management", description: "Organized, secure and optimized data solutions for your business applications.", tag: "Data Solutions" },
-  { number: "06", icon: "↗", title: "Digital Marketing", description: "Digital strategies to improve your online visibility and connect with more customers.", tag: "Business Growth" },
+  {
+    number: "01",
+    title: "Software Development",
+    description:
+      "Custom software solutions designed around your business requirements.",
+    icon: "⌘",
+  },
+  {
+    number: "02",
+    title: "Android App Development",
+    description:
+      "Modern Android applications with smooth performance and useful features.",
+    icon: "▣",
+  },
+  {
+    number: "03",
+    title: "Web Development",
+    description:
+      "Responsive, modern and user-friendly websites for your business.",
+    icon: "◇",
+  },
+  {
+    number: "04",
+    title: "UI/UX Design",
+    description:
+      "Attractive interfaces and user experiences designed for your customers.",
+    icon: "✦",
+  },
+  {
+    number: "05",
+    title: "Database Management",
+    description:
+      "Secure, scalable and optimized database management solutions.",
+    icon: "⚙",
+  },
+  {
+    number: "06",
+    title: "Digital Marketing",
+    description:
+      "Digital marketing strategies to improve your online presence and reach.",
+    icon: "↗",
+  },
 ];
 
 export default function Home() {
   return (
     <main className="overflow-hidden bg-white text-slate-900">
 
-      {/* HEADER - SLIM & RESPONSIVE */}
-      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white shadow-sm">
-        <div
-          className="container flex items-center justify-between gap-3"
-          style={{ height: "76px", minHeight: "76px" }}
-        >
-          <a href="#home" className="flex shrink-0 items-center">
+      {/* HEADER */}
+      <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
+        <div className="container flex min-h-[76px] items-center justify-between gap-4">
+          <a href="#home" className="shrink-0">
             <Image
               src="/codecrest-logo.png"
               alt="Codecrest Software Solutions"
-              width={180}
-              height={65}
+              width={160}
+              height={60}
               priority
-              style={{ height: "48px", width: "auto" }}
-              className="object-contain"
+              className="h-11 w-auto object-contain"
             />
           </a>
 
@@ -59,30 +114,30 @@ export default function Home() {
 
           <a
             href="#contact-form"
-            className="shrink-0 rounded-full bg-indigo-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-indigo-200 transition hover:-translate-y-0.5 hover:bg-indigo-700 sm:text-sm"
+            className="rounded-full bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-700"
           >
             Get Started ↗
           </a>
         </div>
 
-        <nav className="flex h-9 items-center justify-center gap-6 overflow-x-auto border-t border-slate-100 px-3 text-xs font-semibold text-slate-600 md:hidden">
-          <a href="#home" className="whitespace-nowrap">Home</a>
-          <a href="#about" className="whitespace-nowrap">About</a>
-          <a href="#why-us" className="whitespace-nowrap">Why Us</a>
-          <a href="#services" className="whitespace-nowrap">Services</a>
-          <a href="#contact-form" className="whitespace-nowrap">Contact</a>
+        <nav className="flex justify-center gap-5 overflow-x-auto border-t border-slate-100 px-4 py-3 text-xs font-semibold text-slate-600 md:hidden">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#why-us">Why Us</a>
+          <a href="#services">Services</a>
+          <a href="#contact-form">Contact</a>
         </nav>
       </header>
 
       {/* HERO BANNER */}
       <section
         id="home"
-        className="relative isolate flex min-h-[540px] items-center overflow-hidden bg-slate-950 text-white sm:min-h-[600px] lg:min-h-[650px]"
+        className="relative isolate min-h-[520px] overflow-hidden bg-slate-950 text-white sm:min-h-[560px] lg:min-h-[600px]"
       >
         <div className="absolute inset-0">
           <Image
             src="/codecrest-banner.png"
-            alt="Codecrest technology workspace"
+            alt="Codecrest technology solutions"
             fill
             priority
             sizes="100vw"
@@ -91,26 +146,25 @@ export default function Home() {
         </div>
 
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent" />
 
-        <div className="container relative z-10 py-20">
+        <div className="container relative z-10 flex min-h-[520px] items-center py-14 sm:min-h-[560px] lg:min-h-[600px]">
           <div className="max-w-3xl">
-            <span className="inline-flex rounded-full border border-indigo-400/40 bg-indigo-500/20 px-4 py-2 text-xs font-semibold text-indigo-200 sm:text-sm">
+            <span className="inline-flex rounded-full border border-indigo-400/40 bg-indigo-500/20 px-4 py-2 text-xs font-bold uppercase tracking-wider text-indigo-200 sm:text-sm">
               Welcome To Codecrest Software Solutions
             </span>
 
-            <h1 className="mt-6 text-3xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[58px]">
               Top Software Company in Lucknow for{" "}
               <span className="text-indigo-400">
                 Web, App &amp; Digital Solutions
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-sm leading-7 text-slate-200 sm:text-lg sm:leading-8">
-              Codecrest Software Solutions delivers modern web development,
-              mobile applications, digital marketing, eCommerce solutions,
-              API integration and custom software. We help businesses grow
-              with scalable, secure and reliable technology solutions.
+            <p className="mt-6 max-w-2xl text-sm leading-7 text-slate-200 sm:text-base sm:leading-8">
+              We deliver modern web development, mobile applications,
+              digital marketing and custom software solutions to help
+              businesses grow with technology.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -120,6 +174,7 @@ export default function Home() {
               >
                 Get Started ↗
               </a>
+
               <a
                 href="#about"
                 className="rounded-full border border-white/40 px-7 py-3.5 text-center text-sm font-bold text-white transition hover:bg-white/10"
@@ -127,124 +182,72 @@ export default function Home() {
                 Discover More
               </a>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* PREMIUM STATS */}
-      <section className="relative z-20 mx-auto -mt-9 max-w-6xl px-4">
-        <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_20px_60px_rgba(15,23,42,0.12)] md:grid-cols-4">
-          {stats.map((item, index) => (
-            <div
-              key={item.label}
-              className={`px-4 py-7 text-center transition hover:bg-indigo-50/70 ${
-                index < 3 ? "border-r border-slate-100" : ""
-              } ${
-                index < 2 ? "border-b border-slate-100 md:border-b-0" : ""
-              }`}
-            >
-              <h3 className="text-3xl font-black tracking-tight text-indigo-600 sm:text-4xl">
-                {item.value}
-              </h3>
-              <p className="mt-2 text-xs font-semibold text-slate-500 sm:text-sm">
-                {item.label}
-              </p>
+            <div className="mt-9 flex items-center gap-3 border-t border-white/20 pt-6">
+              <span className="text-3xl font-extrabold text-indigo-400">2+</span>
+              <span className="text-sm text-slate-200">Years of Experience</span>
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="relative overflow-hidden bg-white py-20 sm:py-28">
-        <div className="absolute -left-32 top-20 h-72 w-72 rounded-full bg-indigo-100/70 blur-3xl" />
-
-        <div className="container relative grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <section id="about" className="section-padding">
+        <div className="container grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-indigo-700">
-              <span className="h-2 w-2 rounded-full bg-indigo-600" />
-              About Codecrest
-            </span>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-indigo-600">
+              About Our Company
+            </p>
 
-            <h2 className="mt-6 text-4xl font-black leading-tight tracking-tight text-slate-950 sm:text-5xl">
-              Turning Ideas Into
-              <span className="block text-indigo-600">Digital Experiences.</span>
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">
+              Innovative Solutions For A Changing World
             </h2>
 
-            <p className="mt-6 text-base leading-8 text-slate-600">
-              Codecrest Software Solutions helps businesses build a strong
-              digital presence through innovative technology and creative
-              solutions. We focus on understanding your goals and delivering
-              reliable, scalable and user-friendly digital products.
+            <p className="mt-6 text-sm leading-8 text-slate-600 sm:text-base">
+              Codecrest Software Solutions provides modern digital and
+              software services for businesses. Our team focuses on
+              understanding your requirements and creating reliable,
+              customized technology solutions.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5 transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg">
-                <span className="text-3xl text-indigo-600">◎</span>
-                <h3 className="mt-3 font-bold text-slate-900">Our Mission</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">
-                  Deliver quality digital products that help businesses grow.
+              <div className="rounded-2xl border border-indigo-100 bg-indigo-50 p-5">
+                <h3 className="text-lg font-bold">Our Mission</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">
+                  Deliver scalable digital products and useful software solutions.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-100 bg-slate-50 p-5 transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg">
-                <span className="text-3xl text-indigo-600">✧</span>
-                <h3 className="mt-3 font-bold text-slate-900">Our Vision</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">
-                  Make technology accessible through smart solutions.
+              <div className="rounded-2xl border border-purple-100 bg-purple-50 p-5">
+                <h3 className="text-lg font-bold">Our Vision</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">
+                  Help businesses move forward with modern technology.
                 </p>
               </div>
             </div>
-
-            <a
-              href="#contact-form"
-              className="mt-8 inline-flex items-center gap-3 rounded-full bg-indigo-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-200 transition hover:-translate-y-1 hover:bg-indigo-700"
-            >
-              Work With Us <span>↗</span>
-            </a>
           </div>
 
-          <div className="relative">
-            <div className="absolute -right-5 -top-5 h-40 w-40 rounded-full bg-purple-200/70 blur-3xl" />
-            <div className="absolute -bottom-5 -left-5 h-40 w-40 rounded-full bg-indigo-200/70 blur-3xl" />
+          <div className="relative overflow-hidden rounded-3xl bg-slate-950 p-8 text-white sm:p-10">
+            <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-indigo-600/30 blur-3xl" />
 
-            <div className="relative overflow-hidden rounded-[2rem] bg-slate-950 p-7 text-white shadow-2xl sm:p-10">
-              <div className="absolute right-0 top-0 h-52 w-52 rounded-full bg-indigo-600/20 blur-3xl" />
+            <div className="relative">
+              <p className="text-sm font-bold uppercase tracking-widest text-indigo-300">
+                Codecrest Software Solutions
+              </p>
 
-              <div className="relative">
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-300">
-                  Technology &amp; Innovation
-                </span>
+              <h3 className="mt-5 text-3xl font-extrabold leading-snug">
+                Technology that helps your business grow.
+              </h3>
 
-                <h3 className="mt-5 text-3xl font-black leading-tight sm:text-4xl">
-                  Your Ideas. Our Technology. Better Results.
-                </h3>
-
-                <p className="mt-5 text-sm leading-7 text-slate-300">
-                  We combine creativity, technical expertise and a
-                  customer-focused approach to build digital solutions.
-                </p>
-
-                <div className="mt-9 grid grid-cols-2 gap-4">
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-5">
-                    <p className="text-4xl font-black text-indigo-300">2+</p>
-                    <p className="mt-2 text-xs text-slate-300 sm:text-sm">
-                      Years of Experience
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.07] p-5">
-                    <p className="text-4xl font-black text-indigo-300">06</p>
-                    <p className="mt-2 text-xs text-slate-300 sm:text-sm">
-                      Core Services
-                    </p>
-                  </div>
+              <div className="mt-9 grid grid-cols-2 gap-4">
+                <div className="rounded-2xl border border-white/15 bg-white/5 p-5">
+                  <p className="text-3xl font-extrabold text-indigo-300">2+</p>
+                  <p className="mt-2 text-sm text-slate-300">Years of Experience</p>
                 </div>
 
-                <div className="mt-5 rounded-2xl border border-indigo-400/20 bg-indigo-500/10 p-5">
-                  <p className="font-bold">Our Commitment</p>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">
-                    Quality, reliability and customer satisfaction in every project.
-                  </p>
+                <div className="rounded-2xl border border-white/15 bg-white/5 p-5">
+                  <p className="text-3xl font-extrabold text-indigo-300">06</p>
+                  <p className="mt-2 text-sm text-slate-300">Core Services</p>
                 </div>
               </div>
             </div>
@@ -253,24 +256,20 @@ export default function Home() {
       </section>
 
       {/* WHY CHOOSE US */}
-      <section id="why-us" className="relative overflow-hidden bg-[#080d20] py-20 text-white sm:py-28">
-        <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-indigo-600/20 blur-3xl" />
-        <div className="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-purple-600/10 blur-3xl" />
+      <section id="why-us" className="section-padding bg-slate-50">
+        <div className="container">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-indigo-600">
+              Why Choose Us
+            </p>
 
-        <div className="container relative">
-          <div className="mx-auto mb-14 max-w-2xl text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-300">
-              Why Choose Codecrest
-            </span>
-
-            <h2 className="mt-4 text-3xl font-black leading-tight sm:text-5xl">
-              Your Success Is Our
-              <span className="block text-indigo-400">Priority.</span>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
+              Excellent Service and Support For You
             </h2>
 
-            <p className="mt-5 text-sm leading-7 text-slate-400 sm:text-base">
-              We believe in building lasting relationships through quality,
-              transparency and dependable technology.
+            <p className="mt-4 text-sm leading-7 text-slate-600">
+              We combine experience, creativity and technology to deliver
+              solutions that support your business goals.
             </p>
           </div>
 
@@ -278,198 +277,220 @@ export default function Home() {
             {reasons.map((reason) => (
               <article
                 key={reason.number}
-                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-7 transition duration-300 hover:-translate-y-2 hover:border-indigo-400/50 hover:bg-white/[0.08] hover:shadow-2xl hover:shadow-indigo-950/40"
+                className="card-hover rounded-2xl border border-slate-200 bg-white p-7"
               >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-500/15 text-2xl text-indigo-300 transition group-hover:bg-indigo-600 group-hover:text-white">
-                    {reason.icon}
-                  </span>
-                  <span className="text-sm font-bold tracking-widest text-slate-600">
-                    {reason.number}
-                  </span>
-                </div>
+                <span className="text-sm font-extrabold tracking-widest text-indigo-600">
+                  {reason.number}
+                </span>
 
-                <h3 className="mt-6 text-xl font-bold">{reason.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-400">
+                <h3 className="mt-4 text-lg font-bold">{reason.title}</h3>
+
+                <p className="mt-3 text-sm leading-7 text-slate-600">
                   {reason.description}
                 </p>
-
-                <div className="mt-6 h-1 w-10 rounded-full bg-indigo-500 transition-all duration-300 group-hover:w-20" />
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* PREMIUM SERVICES */}
-      <section id="services" className="relative overflow-hidden bg-white py-20 sm:py-24">
-        <div className="absolute -right-40 top-20 h-96 w-96 rounded-full bg-indigo-100/70 blur-3xl" />
-        <div className="absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-purple-100/50 blur-3xl" />
+      {/* SERVICES */}
+      <section id="services" className="section-padding">
+        <div className="container">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-indigo-600">
+              Our Services
+            </p>
 
-        <div className="container relative">
-          <div className="mb-12 grid gap-7 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div className="max-w-2xl">
-              <span className="inline-flex rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-indigo-700">
-                What We Do
-              </span>
+            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
+              Advanced Digital Services For Your Business
+            </h2>
 
-              <h2 className="mt-5 text-3xl font-black leading-tight tracking-tight text-slate-950 sm:text-5xl">
-                Smart Services for
-                <span className="block text-indigo-600">Your Digital Growth.</span>
-              </h2>
-
-              <p className="mt-5 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
-                From custom software to creative digital experiences, we provide
-                technology solutions that help your business move forward.
-              </p>
-            </div>
-
-            <a
-              href="#contact-form"
-              className="inline-flex w-fit items-center justify-center gap-3 rounded-full bg-indigo-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-indigo-200 transition duration-300 hover:-translate-y-1 hover:bg-indigo-700"
-            >
-              Discuss Your Project <span>↗</span>
-            </a>
+            <p className="mt-4 text-sm leading-7 text-slate-600">
+              Explore our services and find the right technology solution
+              for your business.
+            </p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <article
                 key={service.number}
-                className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-2 hover:border-indigo-300 hover:shadow-2xl hover:shadow-indigo-100/70 sm:p-8"
+                className="card-hover group rounded-2xl border border-slate-200 bg-white p-7"
               >
-                <div className="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-indigo-50 transition duration-500 group-hover:scale-150 group-hover:bg-indigo-100/80" />
-
-                <div className="relative flex items-center justify-between">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-3xl text-indigo-600 transition duration-300 group-hover:bg-indigo-600 group-hover:text-white">
+                <div className="flex items-center justify-between">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-2xl font-bold text-indigo-600 transition group-hover:bg-indigo-600 group-hover:text-white">
                     {service.icon}
-                  </div>
+                  </span>
 
-                  <span className="text-sm font-extrabold tracking-widest text-slate-300">
+                  <span className="text-sm font-bold text-slate-300">
                     {service.number}
                   </span>
                 </div>
 
-                <div className="relative mt-7 flex flex-1 flex-col">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-indigo-600">
-                    {service.tag}
-                  </span>
+                <h3 className="mt-6 text-xl font-bold">{service.title}</h3>
 
-                  <h3 className="mt-3 text-xl font-extrabold text-slate-950">
-                    {service.title}
-                  </h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  {service.description}
+                </p>
 
-                  <p className="mt-3 text-sm leading-7 text-slate-600">
-                    {service.description}
-                  </p>
-
-                  <a
-                    href="#contact-form"
-                    className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-bold text-indigo-600 transition group-hover:gap-4"
-                  >
-                    Explore Service <span>→</span>
-                  </a>
-                </div>
+                <a
+                  href="#contact-form"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-indigo-600 transition hover:gap-3"
+                >
+                  Enquire Now <span>↗</span>
+                </a>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* PREMIUM CALL TO ACTION */}
-      <section className="px-4 pb-20 pt-4 sm:px-5 sm:pb-24">
-        <div className="container relative overflow-hidden rounded-[2rem] bg-[#0b1025] px-6 py-16 text-center text-white shadow-2xl sm:px-12 sm:py-24">
-          <div className="absolute -left-20 -top-28 h-80 w-80 rounded-full bg-indigo-600/30 blur-3xl" />
-          <div className="absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-purple-600/25 blur-3xl" />
+      {/* CALL TO ACTION */}
+      <section className="px-4 pb-16 sm:px-6 sm:pb-20">
+        <div className="container overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-700 to-violet-700 px-6 py-12 text-center text-white sm:px-12 sm:py-16">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-200 sm:text-sm">
+            Let&apos;s Work Together
+          </p>
 
-          <div className="relative mx-auto max-w-3xl">
-            <span className="inline-flex rounded-full border border-indigo-400/30 bg-indigo-500/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-indigo-300">
-              Let&apos;s Build Something Great
-            </span>
+          <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-extrabold sm:text-4xl">
+            Do You Want To Grow Your Business?
+          </h2>
 
-            <h2 className="mt-7 text-3xl font-black leading-tight sm:text-5xl">
-              Have an Idea?
-              <span className="block text-indigo-400">
-                Let&apos;s Make It Happen.
-              </span>
-            </h2>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-indigo-100 sm:text-base">
+            Get in touch with our team and let us help you find the right
+            digital solution for your business.
+          </p>
 
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-slate-300 sm:text-base">
-              Whether you need a website, mobile application or custom software,
-              our team is ready to help turn your vision into reality.
-            </p>
-
-            <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-              <a
-                href="#contact-form"
-                className="inline-flex items-center justify-center gap-3 rounded-full bg-indigo-600 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-indigo-950/40 transition hover:-translate-y-1 hover:bg-indigo-500"
-              >
-                Start Your Project <span>↗</span>
-              </a>
-
-              <a
-                href="mailto:developercodecrest@gmail.com"
-                className="inline-flex items-center justify-center rounded-full border border-white/25 px-8 py-4 text-sm font-bold text-white transition hover:bg-white/10"
-              >
-                Email Our Team
-              </a>
-            </div>
-
-            <p className="mt-8 text-xs text-slate-400">
-              Codecrest Software Solutions · Technology for a smarter future
-            </p>
-          </div>
+          <a
+            href="#contact-form"
+            className="mt-7 inline-flex rounded-full bg-white px-7 py-3.5 text-sm font-bold text-indigo-700 transition hover:-translate-y-1 hover:bg-indigo-50"
+          >
+            Contact Our Team ↗
+          </a>
         </div>
       </section>
 
       {/* CONTACT FORM */}
-      <div id="contact-form" className="scroll-mt-24">
+      <div id="contact-form">
         <ContactForm />
       </div>
 
-      {/* FOOTER */}
-      <footer className="bg-[#080d20] text-white">
-        <div className="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12 lg:py-16">
-          <div>
-            <Image
-              src="/codecrest-logo.png"
-              alt="Codecrest Software Solutions"
-              width={180}
-              height={65}
-              className="h-11 w-auto rounded bg-white object-contain p-1"
-            />
+      {/* PREMIUM FOOTER */}
+      <footer className="relative isolate overflow-hidden bg-[#080d20] text-white">
 
-            <p className="mt-5 text-sm leading-7 text-slate-400">
+        {/* Background Glow */}
+        <div className="pointer-events-none absolute -left-20 top-0 -z-10 h-64 w-64 rounded-full bg-indigo-700/20 blur-[100px]" />
+        <div className="pointer-events-none absolute -right-20 bottom-0 -z-10 h-64 w-64 rounded-full bg-purple-700/20 blur-[100px]" />
+
+        {/* Gradient Top Border */}
+        <div className="h-1.5 bg-gradient-to-r from-indigo-600 via-violet-500 to-purple-600" />
+
+        {/* Footer Columns */}
+        <div className="container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8 lg:py-14">
+
+          {/* Company */}
+          <div>
+            <div className="relative flex h-[76px] w-[160px] items-center justify-center overflow-hidden rounded-xl bg-white p-2">
+              <Image
+                src="/codecrest-logo.png"
+                alt="Codecrest Software Solutions"
+                fill
+                sizes="160px"
+                className="object-contain p-2"
+              />
+            </div>
+
+            <p className="mt-5 max-w-sm text-sm leading-7 text-slate-300">
               Codecrest Software Solutions, established in 2024, provides
               digital solutions and software services to help businesses grow.
             </p>
-          </div>
 
-          <div>
-            <h3 className="text-lg font-bold">Explore</h3>
-            <ul className="mt-5 space-y-3 text-sm text-slate-400">
-              <li><a className="transition hover:text-indigo-300" href="#services">Software Development</a></li>
-              <li><a className="transition hover:text-indigo-300" href="#services">Web Development</a></li>
-              <li><a className="transition hover:text-indigo-300" href="#services">Digital Marketing</a></li>
-              <li><a className="transition hover:text-indigo-300" href="#services">Android Development</a></li>
-              <li><a className="transition hover:text-indigo-300" href="#services">API Integration</a></li>
-              <li><a className="transition hover:text-indigo-300" href="#services">Software Demos</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-bold">Contact</h3>
-            <div className="mt-5 space-y-4 text-sm leading-6 text-slate-400">
-              <p>972/9,<br />Indira Nagar, Lucknow,<br />226016</p>
-              <p><a className="hover:text-white" href="https://wa.me/918102483533">+91 8102483533</a></p>
-              <p><a className="hover:text-white" href="https://wa.me/917007498505">+91 7007498505</a></p>
-              <p><a className="break-all hover:text-white" href="mailto:developercodecrest@gmail.com">developercodecrest@gmail.com</a></p>
+            <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-indigo-300">
+              <span className="h-2 w-2 rounded-full bg-indigo-400" />
+              Technology for a smarter future.
             </div>
           </div>
 
-          <div>
-            <h3 className="text-lg font-bold">Newsletter</h3>
-            <p className="mt-5 text-sm leading-7 text-slate-400">
+          {/* Explore */}
+          <div className="border-t border-white/10 pt-7 sm:border-t-0 sm:pt-0 lg:border-l lg:border-white/10 lg:pl-8">
+            <h3 className="text-lg font-extrabold">Explore</h3>
+            <div className="mt-3 h-1 w-10 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" />
+
+            <ul className="mt-6 space-y-3.5 text-sm text-slate-300">
+              {[
+                "Software Development",
+                "Web Development",
+                "Digital Marketing",
+                "Android Development",
+                "API Integration",
+                "Software Demos",
+              ].map((item) => (
+                <li key={item}>
+                  <a
+                    href="#services"
+                    className="group flex items-center gap-2 transition hover:translate-x-1 hover:text-indigo-300"
+                  >
+                    <span className="text-lg text-violet-400">›</span>
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div className="border-t border-white/10 pt-7 sm:border-t-0 sm:pt-0 lg:border-l lg:border-white/10 lg:pl-8">
+            <h3 className="text-lg font-extrabold">Contact Us</h3>
+            <div className="mt-3 h-1 w-10 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" />
+
+            <div className="mt-6 space-y-5 text-sm text-slate-300">
+
+              <div className="flex items-start gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-500/15 text-indigo-300">
+                  ⌖
+                </span>
+                <p className="leading-6">
+                  972/9, Indira Nagar,
+                  <br />
+                  Lucknow, 226016
+                </p>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-500/15 text-indigo-300">
+                  ☎
+                </span>
+                <div className="space-y-2 pt-1">
+                  <a href="tel:+918102483533" className="block transition hover:text-indigo-300">
+                    +91 8102483533
+                  </a>
+                  <a href="tel:+917007498505" className="block transition hover:text-indigo-300">
+                    +91 7007498505
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex min-w-0 items-start gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-500/15 text-indigo-300">
+                  ✉
+                </span>
+                <a
+                  href="mailto:developercodecrest@gmail.com"
+                  className="min-w-0 break-all pt-2 text-xs leading-6 transition hover:text-indigo-300 sm:text-sm"
+                >
+                  developercodecrest@gmail.com
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Newsletter */}
+          <div className="border-t border-white/10 pt-7 sm:border-t-0 sm:pt-0 lg:border-l lg:border-white/10 lg:pl-8">
+            <h3 className="text-lg font-extrabold">Newsletter</h3>
+            <div className="mt-3 h-1 w-10 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" />
+
+            <p className="mt-6 text-sm leading-7 text-slate-300">
               Subscribe to our newsletter to get our latest updates and news.
             </p>
 
@@ -478,29 +499,40 @@ export default function Home() {
                 type="email"
                 placeholder="Email Address"
                 aria-label="Email Address"
-                className="min-w-0 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-indigo-400"
+                className="w-full min-w-0 rounded-xl border border-white/15 bg-white/10 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10"
               />
+
               <button
                 type="button"
-                className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-indigo-500"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-900/30 transition hover:-translate-y-0.5 hover:from-indigo-500 hover:to-purple-500"
               >
-                Subscribe
+                Subscribe <span>↗</span>
               </button>
             </form>
 
-            <h4 className="mt-6 font-bold">Open Hours</h4>
-            <p className="mt-2 text-sm text-slate-400">
-              Mon - Sat: 10:00 am to 6:00 pm
-            </p>
+            <div className="mt-7">
+              <h4 className="text-sm font-bold text-white">Open Hours</h4>
+              <p className="mt-2 text-sm leading-6 text-slate-400">
+                Mon - Sat: 10:00 am to 6:00 pm
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="border-t border-white/10">
-          <div className="container flex flex-col justify-between gap-4 py-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:text-sm">
-            <p>© Codecrest Software Solutions | All Rights Reserved</p>
-            <div className="flex flex-wrap gap-5">
-              <a className="hover:text-white" href="/terms-and-conditions">Terms &amp; Conditions</a>
-              <a className="hover:text-white" href="/privacy-policy">Privacy Policy</a>
+        {/* Footer Bottom */}
+        <div className="border-t border-white/10 bg-[#060a18]/70">
+          <div className="container flex flex-col items-center justify-between gap-4 py-5 text-center sm:flex-row sm:text-left">
+            <p className="text-xs leading-6 text-slate-400 sm:text-sm">
+              © 2024 Codecrest Software Solutions. All Rights Reserved.
+            </p>
+
+            <div className="flex flex-wrap justify-center gap-5 text-xs text-slate-400 sm:text-sm">
+              <a href="/terms-and-conditions" className="transition hover:text-indigo-300">
+                Terms &amp; Conditions
+              </a>
+              <a href="/privacy-policy" className="transition hover:text-indigo-300">
+                Privacy Policy
+              </a>
             </div>
           </div>
         </div>
