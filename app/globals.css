@@ -24,7 +24,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 70px;
 }
 
 body {
@@ -61,6 +61,42 @@ img {
   max-width: 100%;
   height: auto;
 }
+
+/* =====================================
+   CODECREST HEADER HEIGHT CONTROL
+===================================== */
+
+header.sticky {
+  min-height: 0 !important;
+}
+
+header.sticky > div:first-child {
+  min-height: 48px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+header.sticky > div:first-child img {
+  height: 65px !important;
+  width: 190px !important;
+  max-width: none !important;
+  object-fit: contain;
+}
+
+header.sticky > div:first-child > a:last-child {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+header.sticky > nav {
+  min-height: 28px !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+/* =====================================
+   GENERAL STYLING
+===================================== */
 
 .container {
   width: min(1180px, calc(100% - 40px));
@@ -106,6 +142,10 @@ img {
   box-shadow: 0 18px 40px rgba(31, 41, 55, 0.09);
 }
 
+/* =====================================
+   GENERAL RESPONSIVE
+===================================== */
+
 @media (max-width: 640px) {
   .container {
     width: min(100% - 30px, 1180px);
@@ -114,5 +154,91 @@ img {
   .section-padding {
     padding-top: 60px;
     padding-bottom: 60px;
+  }
+
+  header.sticky > div:first-child {
+    min-height: 42px !important;
+  }
+
+  header.sticky > div:first-child img {
+    height: 22px !important;
+  }
+
+  header.sticky > nav {
+    min-height: 26px !important;
+  }
+}
+
+/* =====================================
+   CODECREST LOGO PORTFOLIO SLIDER
+===================================== */
+
+.logo-slider {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: logoScroll 30s linear infinite;
+  will-change: transform;
+}
+
+.logo-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 20px;
+  padding-right: 20px;
+}
+
+.logo-card {
+  width: 210px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .logo-card {
+    width: 240px;
+  }
+}
+
+/* Mouse hover par slider ruk jayega */
+
+.logo-slider:hover .logo-track {
+  animation-play-state: paused;
+}
+
+/* Continuous movement */
+
+@keyframes logoScroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Mobile responsive */
+
+@media (max-width: 640px) {
+  .logo-group {
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  .logo-card {
+    width: 180px;
+  }
+}
+
+/* Motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-track {
+    animation: none;
   }
 }
