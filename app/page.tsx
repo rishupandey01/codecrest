@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -39,14 +38,14 @@ const services = [
     desc: "Creative visuals and intuitive interfaces for your brand.",
     icon: "🎨",
     no: "05",
-    image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1200&q=90",
+    image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=90",
   },
   {
     title: "Software Development",
     desc: "Customized software and database solutions for your business.",
     icon: "⚙️",
     no: "06",
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=90",
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=90",
   },
 ];
 
@@ -79,13 +78,13 @@ const projects = [
     title: "Brand Identity",
     category: "Graphics",
     desc: "A creative brand identity concept designed to build a memorable business presence.",
-    image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1200&q=90",
+    image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=90",
   },
   {
     title: "Marketing Campaign",
     category: "Graphics",
     desc: "A creative digital marketing campaign concept for a stronger online presence.",
-    image: "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?auto=format&fit=crop&w=1200&q=90",
+    image: "https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=1200&q=90",
   },
 ];
 
@@ -204,139 +203,164 @@ export default function Home() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-white text-slate-900">
-     
 
-{/* HEADER */}
-<header
-  className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl"
-  style={{ height: "100px" }}
->
-  <div
-    className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 lg:px-8"
-  >
-    <a href="#home" className="flex shrink-0 items-center">
-      <Image
-        src="/codecrest-logo.png"
-        alt="Codecrest Software Solutions"
-        width={170}
-        height={60}
-        priority
-        style={{
-          width: "170px",
-          height: "60px",
-          objectFit: "contain",
-        }}
-      />
-    </a>
+      {/* HEADER */}
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl">
 
-    <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-700 lg:flex">
-      <a href="#home" className="transition hover:text-blue-600">
-        Home
-      </a>
+        <div className="mx-auto flex h-[90px] max-w-7xl items-center justify-between gap-3 px-4 lg:px-8">
 
-      <a href="#why-us" className="transition hover:text-blue-600">
-        About Us
-      </a>
+          {/* LOGO */}
+          <a href="#home" className="flex shrink-0 items-center">
+            <Image
+              src="/codecrest-logo-new.png"
+              alt="Codecrest Software Solutions"
+              width={220}
+              height={90}
+              priority
+              unoptimized
+              style={{
+                width: "220px",
+                height: "90px",
+                objectFit: "contain",
+              }}
+            />
+          </a>
 
-      <div
-        className="group relative"
-        onMouseEnter={() => setIsMenuOpen(true)}
-        onMouseLeave={() => setIsMenuOpen(false)}
-      >
-        <button
-          type="button"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-expanded={isMenuOpen}
-          className="flex items-center gap-2 transition hover:text-blue-600"
-        >
-          Service &amp; Projects
-          <span className="text-xs">▼</span>
-        </button>
+          {/* DESKTOP NAVIGATION */}
+          <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-700 lg:flex">
+            <a href="#home" className="transition hover:text-blue-600">
+              Home
+            </a>
+           
 
-        {isMenuOpen && (
-          <div className="absolute left-0 top-full z-[100] w-[340px] overflow-hidden rounded-xl border border-slate-200 bg-white py-2 shadow-2xl">
-            <div className="max-h-[360px] overflow-y-auto">
-              <p className="px-5 py-2 text-xs font-extrabold uppercase tracking-widest text-blue-600">
-                Our Services
-              </p>
+            <a href="#why-us" className="transition hover:text-blue-600">
+              About Us
+            </a>
+            <a href="/hire" className="transition hover:text-blue-600">
+  Hire
+</a>
 
-              {services.map((service) => (
-                <a
-                  key={service.no}
-                  href="#services"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="flex items-center gap-3 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-blue-50 hover:pl-7 hover:text-blue-700"
-                >
-                  <span>{service.icon}</span>
-                  {service.title}
-                </a>
-              ))}
-
-              <div className="my-2 border-t border-slate-100" />
-
-              <p className="px-5 py-2 text-xs font-extrabold uppercase tracking-widest text-blue-600">
-                Our Projects
-              </p>
-
-              {projects.map((project) => (
-                <a
-                  key={project.title}
-                  href="#projects"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-blue-50 hover:pl-7 hover:text-blue-700"
-                >
-                  {project.title}
-                </a>
-              ))}
-
-              <div className="my-2 border-t border-slate-100" />
-
-              <a
-                href="#portfolio"
-                onClick={() => setIsMenuOpen(false)}
-                className="block px-5 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50"
+            <div
+              className="group relative"
+              onMouseEnter={() => setIsMenuOpen(true)}
+              onMouseLeave={() => setIsMenuOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                aria-expanded={isMenuOpen}
+                className="flex items-center gap-2 transition hover:text-blue-600"
               >
-                Explore Full Portfolio →
-              </a>
+                Service &amp; Projects
+                <span className="text-xs">▼</span>
+              </button>
+
+              {isMenuOpen && (
+                <div className="absolute left-0 top-full z-[100] w-[340px] overflow-hidden rounded-xl border border-slate-200 bg-white py-2 shadow-2xl">
+                  <div className="max-h-[360px] overflow-y-auto">
+                    <p className="px-5 py-2 text-xs font-extrabold uppercase tracking-widest text-blue-600">
+                      Our Services
+                    </p>
+
+                    {services.map((service) => (
+                      <a
+                        key={service.no}
+                        href="#services"
+                        onClick={() => setIsMenuOpen(false)}
+                        className="flex items-center gap-3 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-blue-50 hover:pl-7 hover:text-blue-700"
+                      >
+                        <span>{service.icon}</span>
+                        {service.title}
+                      </a>
+                    ))}
+
+                    <div className="my-2 border-t border-slate-100" />
+
+                    <p className="px-5 py-2 text-xs font-extrabold uppercase tracking-widest text-blue-600">
+                      Our Projects
+                    </p>
+
+                    {projects.map((project) => (
+                      <a
+                        key={project.title}
+                        href="#projects"
+                        onClick={() => setIsMenuOpen(false)}
+                        className="block px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-blue-50 hover:pl-7 hover:text-blue-700"
+                      >
+                        {project.title}
+                      </a>
+                    ))}
+
+                    <div className="my-2 border-t border-slate-100" />
+
+                    <a
+                      href="#portfolio"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="block px-5 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50"
+                    >
+                      Explore Full Portfolio →
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
-          </div>
-        )}
-      </div>
 
-      <a href="#portfolio" className="transition hover:text-blue-600">
-        Portfolio
-      </a>
+            <a href="#portfolio" className="transition hover:text-blue-600">
+              Portfolio
+            </a>
 
-      <a href="#faq" className="transition hover:text-blue-600">
-        FAQ
-      </a>
-    </nav>
+            <a href="#faq" className="transition hover:text-blue-600">
+              FAQ
+            </a>
+          </nav>
 
+          {/* PROPOSAL BUTTON */}
+          <a
+            href="#contact"
+            className="shrink-0 rounded-full bg-blue-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-800 sm:text-sm"
+          >
+            GET A PROPOSAL ↗
+          </a>
+        </div>
+
+      
+{/* MOBILE NAVIGATION */}
+<nav className="flex gap-6 overflow-x-auto border-t border-slate-100 px-5 py-3 text-xs font-semibold text-slate-600 lg:hidden">
+  {[
+    "Home",
+"About",
+"Services",
+"Projects",
+"Portfolio",
+"Hire",
+"FAQ",
+"Contact",
+  ].map((item) => (
     <a
-      href="#contact"
-      className="shrink-0 rounded-full bg-blue-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-800 sm:text-sm"
+      key={item}
+      href={
+        item === "Home"
+          ? "#home"
+          : item === "About"
+            ? "#why-us"
+            : item === "Hire"
+              ? "/hire"
+              : `#${item.toLowerCase()}`
+      }
+      className="shrink-0 hover:text-blue-600"
     >
-      GET A PROPOSAL ↗
+      {item}
     </a>
-  </div>
+  ))}
+</nav>
 
-  <nav className="flex gap-6 overflow-x-auto border-t border-slate-100 px-5 py-2 text-xs font-semibold text-slate-600 lg:hidden">
-    {["Home", "About", "Services", "Projects", "Portfolio", "FAQ", "Contact"].map(
-      (item) => (
-        <a
-          key={item}
-          href={`#${item === "Home" ? "home" : item === "About" ? "why-us" : item.toLowerCase()}`}
-          className="shrink-0 hover:text-blue-600"
-        >
-          {item}
-        </a>
-      )
-    )}
-  </nav>
-</header>
+      </header>
 
       {/* HERO */}
-      <section id="home" className="relative isolate overflow-hidden bg-[#09142d] text-white">
+      <section
+        id="home"
+        className="relative isolate overflow-hidden bg-[#09142d] text-white"
+      >
         <div className="absolute inset-0 -z-20">
           <Image
             src="/codecrest-banner.png"
@@ -453,9 +477,10 @@ export default function Home() {
             </h2>
 
             <p className="mt-5 text-sm leading-8 text-slate-600 sm:text-base">
-              At Codecrest, we combine creativity and technology to help businesses
-              strengthen their digital presence. We focus on understanding your goals
-              and building solutions around your requirements.
+              At Codecrest, we combine creativity and technology to help
+              businesses strengthen their digital presence. We focus on
+              understanding your goals and building solutions around your
+              requirements.
             </p>
 
             <div className="mt-7 space-y-4">
@@ -469,7 +494,9 @@ export default function Home() {
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cyan-100 text-sm font-bold text-blue-700">
                     ✓
                   </span>
-                  <p className="text-sm font-semibold text-slate-700">{item}</p>
+                  <p className="text-sm font-semibold text-slate-700">
+                    {item}
+                  </p>
                 </div>
               ))}
             </div>
@@ -495,8 +522,8 @@ export default function Home() {
               Our Digital Services
             </h2>
             <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
-              Explore our creative, technical and digital solutions designed to
-              help your business build a stronger online presence.
+              Explore our creative, technical and digital solutions designed
+              to help your business build a stronger online presence.
             </p>
           </div>
 
@@ -564,7 +591,9 @@ export default function Home() {
                     key={logo.initials}
                     className="logo-card group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-3 shadow-lg transition duration-300 hover:-translate-y-2 hover:border-cyan-300/50 hover:bg-white/[0.10] sm:p-5"
                   >
-                    <div className={`relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${logo.style}`}>
+                    <div
+                      className={`relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${logo.style}`}
+                    >
                       <Image
                         src={logo.image}
                         alt={`${logo.name} logo`}
@@ -596,7 +625,9 @@ export default function Home() {
                     key={`duplicate-${logo.initials}`}
                     className="logo-card group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-3 shadow-lg sm:p-5"
                   >
-                    <div className={`relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${logo.style}`}>
+                    <div
+                      className={`relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${logo.style}`}
+                    >
                       <Image
                         src={logo.image}
                         alt=""
@@ -941,10 +972,11 @@ export default function Home() {
               Schedule a Free Consultation With Our Team
             </h2>
             <p className="mt-4 text-sm leading-7 text-blue-100">
-              Let&apos;s discuss your idea, understand your requirements and explore the right digital solution.
+              Let&apos;s discuss your idea, understand your requirements and
+              explore the right digital solution.
             </p>
             <a
-              href="https://wa.me/918102483533"
+              href="https://wa.me/917766942151"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-blue-800 hover:bg-cyan-100"
@@ -961,7 +993,8 @@ export default function Home() {
               Begin Your Journey With Our Professionals
             </h2>
             <p className="mt-4 text-sm leading-7 text-slate-300">
-              Share your project requirements and take the first step towards your digital goals.
+              Share your project requirements and take the first step towards
+              your digital goals.
             </p>
             <a
               href="#contact"
@@ -988,10 +1021,10 @@ export default function Home() {
             </p>
           </div>
           <a
-            href="tel:+918102483533"
+            href="tel:+917766942151"
             className="shrink-0 rounded-full bg-blue-700 px-7 py-4 text-sm font-bold text-white hover:bg-blue-800"
           >
-            CALL NOW: +91 8102483533
+            CALL NOW: +91 7766942151
           </a>
         </div>
       </section>
@@ -1007,7 +1040,8 @@ export default function Home() {
               Frequently Asked Questions
             </h2>
             <p className="mt-5 text-sm leading-8 text-slate-600">
-              Find answers to common questions about our services, project process and how to get started with Codecrest.
+              Find answers to common questions about our services, project
+              process and how to get started with Codecrest.
             </p>
             <a
               href="#contact"
@@ -1052,92 +1086,154 @@ export default function Home() {
       </div>
 
       {/* FOOTER */}
-      <footer className="bg-[#08132b] px-5 pt-16 text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
-          <div>
-            <Image
-  src="/codecrest-logo.png"
-  alt="Codecrest Software Solutions"
-  width={220}
-  height={76}
-  priority
-  style={{
-    width: "220px",
-    height: "90px",
-    objectFit: "contain",
-  }}
-/>
-            <p className="mt-5 max-w-xs text-sm leading-7 text-slate-300">
-              Codecrest Software Solutions provides technology and digital services to support business growth.
-            </p>
-            <p className="mt-4 text-sm font-semibold text-cyan-300">
-              Technology for a smarter future.
-            </p>
-          </div>
+      
+<footer className="relative overflow-hidden bg-[#020B20] px-5 pt-16 text-white">
 
-          <div>
-            <h3 className="text-lg font-bold">Services</h3>
-            <ul className="mt-5 space-y-3 text-sm text-slate-300">
-              {services.map((service) => (
-                <li key={service.no}>
-                  <a href="#services" className="hover:text-cyan-300">
-                    {service.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+  {/* Neon background effects */}
+  <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-cyan-500/10 blur-[100px]" />
+  <div className="pointer-events-none absolute -right-20 top-10 h-80 w-80 rounded-full bg-blue-500/20 blur-[100px]" />
 
-          <div>
-            <h3 className="text-lg font-bold">Information</h3>
-            <ul className="mt-5 space-y-3 text-sm text-slate-300">
-              <li><a href="#why-us" className="hover:text-cyan-300">About Us</a></li>
-              <li><a href="#projects" className="hover:text-cyan-300">Our Projects</a></li>
-              <li><a href="#portfolio" className="hover:text-cyan-300">Creative Portfolio</a></li>
-              <li><a href="#faq" className="hover:text-cyan-300">Frequently Asked Questions</a></li>
-              <li><a href="#contact" className="hover:text-cyan-300">Contact Us</a></li>
-            </ul>
-          </div>
+  <div className="relative mx-auto max-w-7xl">
 
-          <div>
-            <h3 className="text-lg font-bold">Contact Details</h3>
-            <div className="mt-5 space-y-3 text-sm leading-7 text-slate-300">
-              <p>
-                972/9, Indira Nagar,
-                <br />
-                Lucknow, 226016
-              </p>
-              <a href="tel:+918102483533" className="block hover:text-cyan-300">
-                +91 8102483533
-              </a>
-              <a href="tel:+917007498505" className="block hover:text-cyan-300">
-                +91 7007498505
-              </a>
-              <a
-                href="mailto:developercodecrest@gmail.com"
-                className="block break-all hover:text-cyan-300"
-              >
-                developercodecrest@gmail.com
-              </a>
-              <a
-                href="https://wa.me/918102483533"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex rounded-full border border-cyan-400/50 px-5 py-2 text-xs font-bold text-cyan-300 hover:bg-cyan-400 hover:text-slate-950"
-              >
-                WHATSAPP ↗
-              </a>
-            </div>
-          </div>
+    {/* Main Footer */}
+    <div className="grid gap-12 border-b border-cyan-400/30 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+
+      {/* Company Logo */}
+      <div>
+        <Image
+          src="/codecrest-logo-new.png"
+          alt="Codecrest Software Solutions"
+          width={220}
+          height={90}
+          unoptimized
+          style={{
+            width: "220px",
+            height: "90px",
+            objectFit: "contain",
+          }}
+        />
+
+        <p className="mt-5 max-w-xs text-sm leading-7 text-slate-300">
+          We transform your ideas into powerful digital solutions.
+        </p>
+
+        <p className="mt-4 text-sm font-semibold text-cyan-300">
+          Technology for a smarter future.
+        </p>
+
+        <div className="mt-6 flex gap-3">
+          <a href="https://www.facebook.com/share/1DYYN8FfYh/"
+            target="_blank" rel="noopener noreferrer"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-400/60 text-sm font-bold text-cyan-300 transition hover:bg-cyan-400 hover:text-slate-950">
+            f
+          </a>
+
+          <a href="https://www.instagram.com/rishab__ofc?evlk=bTRpNXd6NWMxYXQw"
+            target="_blank" rel="noopener noreferrer"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-400/60 text-xs font-bold text-cyan-300 transition hover:bg-cyan-400 hover:text-slate-950">
+            IG
+          </a>
         </div>
+      </div>
 
-        <div className="border-t border-white/10 py-6">
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center text-xs text-slate-400 sm:flex-row sm:text-left lg:px-8">
-            <p>© 2026 Codecrest Software Solutions. All Rights Reserved.</p>
-            <p>Designed for a smarter digital future.</p>
-          </div>
+      {/* Services */}
+      <div>
+        <h3 className="text-lg font-bold">
+          <span className="mr-2 text-cyan-400">⚙</span>
+          Our Services
+        </h3>
+        <div className="mt-2 h-1 w-14 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
+
+        <ul className="mt-6 space-y-4 text-sm text-slate-300">
+          {services.map((service) => (
+            <li key={service.no}>
+              <a href="#services"
+                className="group flex items-center gap-3 transition hover:translate-x-1 hover:text-cyan-300">
+                <span className="text-cyan-400">›</span>
+                {service.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Quick Links */}
+      <div>
+        <h3 className="text-lg font-bold">
+          <span className="mr-2 text-cyan-400">⌁</span>
+          Quick Links
+        </h3>
+        <div className="mt-2 h-1 w-14 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
+
+        <ul className="mt-6 space-y-4 text-sm text-slate-300">
+          <li><a href="#why-us" className="transition hover:text-cyan-300">⌂　About Us</a></li>
+          <li><a href="#projects" className="transition hover:text-cyan-300">▣　Our Projects</a></li>
+          <li><a href="#portfolio" className="transition hover:text-cyan-300">▧　Creative Portfolio</a></li>
+          <li><a href="#faq" className="transition hover:text-cyan-300">ⓘ　FAQ</a></li>
+          <li><a href="#contact" className="transition hover:text-cyan-300">✉　Contact Us</a></li>
+        </ul>
+      </div>
+
+      {/* Contact */}
+      <div>
+        <h3 className="text-lg font-bold">
+          <span className="mr-2 text-cyan-400">➤</span>
+          Contact Us
+        </h3>
+        <div className="mt-2 h-1 w-14 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
+
+        <div className="mt-6 space-y-5 text-sm leading-6 text-slate-300">
+          <p>
+            <span className="mr-3 text-lg text-cyan-400">📍</span>
+            972/9, Indira Nagar,<br />
+            Lucknow, 226016
+          </p>
+
+          <a href="tel:+917766942151"
+            className="block transition hover:text-cyan-300">
+            <span className="mr-3 text-cyan-400">☎</span>
+            +91 7766942151
+          </a>
+          <a href="tel:+917007498505"
+  className="block transition hover:text-cyan-300">
+  <span className="mr-3 text-cyan-400">☎</span>
+  +91 7007498505
+</a>
+
+          <a href="mailto:developercodecrest@gmail.com"
+            className="block break-all transition hover:text-cyan-300">
+            <span className="mr-3 text-cyan-400">✉</span>
+            developercodecrest@gmail.com
+          </a>
+
+          <a
+            href="https://wa.me/917766942151"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3 font-bold text-slate-950 shadow-[0_0_22px_rgba(34,211,238,0.35)] transition hover:scale-105"
+          >
+            ☎ Chat on WhatsApp ↗
+          </a>
         </div>
-      </footer>
+      </div>
+
+    </div>
+
+    {/* Copyright */}
+    <div className="flex flex-col items-center justify-between gap-4 py-7 text-center text-xs text-slate-400 sm:flex-row sm:text-left">
+      <p>
+        © 2026 Codecrest Software Solutions. All Rights Reserved.
+      </p>
+
+      <p>
+        Designed for a smarter digital future.
+        <span className="ml-2 text-lg text-cyan-400">♡</span>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
 
       {/* LOGO SLIDER ANIMATION */}
       <style jsx>{`
