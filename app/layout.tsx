@@ -14,12 +14,27 @@ const geistMono = Geist({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.codecrest.in"),
   title: {
-    default: "Codecrest Software Developer",
+    default: "Codecrest Software Solutions | Custom Software Development",
     template: "%s | Codecrest",
   },
   description:
-    "Building tomorrow's software, today. We design and develop ERPs, school platforms, commerce solutions, and custom software for growing businesses.",
+    "Codecrest Software Solutions builds custom software, ERP systems, school management platforms, e-commerce websites, and web and mobile applications.",
+  keywords: [
+    "Codecrest Software Solutions",
+    "Software Development",
+    "Web Development",
+    "ERP Development",
+    "Mobile App Development",
+    "Custom Software",
+  ],
+  openGraph: {
+    title: "Codecrest Software Solutions",
+    description:
+      "Building tomorrow's software, today. Explore our software development services.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
