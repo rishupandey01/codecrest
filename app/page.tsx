@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import ContactForm from "./ContactForm";
@@ -206,7 +207,6 @@ export default function Home() {
 
       {/* HEADER */}
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl">
-
         <div className="mx-auto flex h-[90px] max-w-7xl items-center justify-between gap-3 px-4 lg:px-8">
 
           {/* LOGO */}
@@ -231,12 +231,11 @@ export default function Home() {
             <a href="#home" className="transition hover:text-blue-600">
               Home
             </a>
-           
 
-            <a href="#why-us" className="transition hover:text-blue-600">
+            {/* UPDATED ABOUT US LINK */}
+            <Link href="/about" className="transition hover:text-blue-600">
               About Us
-            </a>
-            
+            </Link>
 
             <div
               className="group relative"
@@ -291,20 +290,25 @@ export default function Home() {
 
                     <div className="my-2 border-t border-slate-100" />
 
-                    <a
-                      href="#portfolio"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="block px-5 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50"
-                    >
-                      Explore Full Portfolio →
-                    </a>
+                   <Link
+  href="/portfolio"
+  onClick={() => setIsMenuOpen(false)}
+  className="block px-5 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50"
+>
+  Explore Full Portfolio →
+</Link>
+                    
                   </div>
                 </div>
               )}
             </div>
 
-            <a href="#portfolio" className="transition hover:text-blue-600">
-              Portfolio
+            <Link href="/portfolio" className="transition hover:text-orange-500">
+  Portfolio
+</Link>
+
+            <a href="/hire" className="transition hover:text-blue-600">
+              Hire
             </a>
 
             <a href="#faq" className="transition hover:text-blue-600">
@@ -321,33 +325,27 @@ export default function Home() {
           </a>
         </div>
 
- {/* MOBILE NAVIGATION */}
-<nav className="flex gap-6 overflow-x-auto border-t border-slate-100 px-5 py-3 text-xs font-semibold text-slate-600 lg:hidden">
-  {[
-    "Home",
-    "About",
-    "Services",
-    "Projects",
-    "Portfolio",
-    "FAQ",
-    "Contact",
-  ].map((item) => (
-    <a
-      key={item}
-      href={
-        item === "Home"
-          ? "#home"
-          : item === "About"
-            ? "#why-us"
-            : `#${item.toLowerCase()}`
-      }
-      className="shrink-0 hover:text-blue-600"
-    >
-      {item}
-    </a>
-  ))}
-</nav>
-
+        {/* MOBILE NAVIGATION */}
+        <nav className="flex gap-6 overflow-x-auto border-t border-slate-100 px-5 py-3 text-xs font-semibold text-slate-600 lg:hidden">
+          {[
+            { name: "Home", href: "#home" },
+            { name: "About Us", href: "/about" },
+            { name: "Services", href: "#services" },
+            { name: "Projects", href: "#projects" },
+            { name: "Portfolio", href: "/portfolio" },
+            { name: "Hire", href: "/hire" },
+            { name: "FAQ", href: "#faq" },
+            { name: "Contact", href: "#contact" },
+          ].map((item) => (
+            <a
+              key={item.name}
+              href={item.href}
+              className="shrink-0 hover:text-blue-600"
+            >
+              {item.name}
+            </a>
+          ))}
+        </nav>
       </header>
 
       {/* HERO */}
@@ -443,64 +441,155 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHY CHOOSE US */}
-      <section id="why-us" className="px-5 py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:px-8">
-          <div className="relative">
-            <div className="relative aspect-[5/4] overflow-hidden rounded-3xl bg-slate-100">
-              <Image
-                src="/codecrest-banner.png"
-                alt="Codecrest technology team and digital solutions"
-                fill
-                sizes="(max-width: 768px) 100vw, 600px"
-                className="object-cover"
-              />
+      {/* ABOUT US SECTION */}
+      <section
+        id="why-us"
+        className="relative overflow-hidden bg-slate-50 px-5 py-20 sm:py-24"
+      >
+        <div className="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-blue-200/40 blur-3xl" />
+        <div className="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-cyan-200/30 blur-3xl" />
+
+        <div className="relative mx-auto max-w-7xl lg:px-8">
+
+          {/* ABOUT INTRO */}
+          <div className="grid items-center gap-14 lg:grid-cols-2">
+
+            {/* LEFT IMAGE */}
+            <div className="relative">
+              <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border-4 border-white bg-slate-200 shadow-2xl">
+                <Image
+                  src="/about-team.png"
+                  alt="Codecrest Software Solutions"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 600px"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="absolute -bottom-6 right-4 rounded-2xl bg-blue-700 px-7 py-5 text-white shadow-xl sm:right-8">
+                <p className="text-3xl font-extrabold">2024</p>
+                <p className="mt-1 text-xs font-semibold text-blue-100">
+                  Established
+                </p>
+              </div>
             </div>
-            <div className="absolute -bottom-6 right-4 rounded-2xl bg-blue-700 p-6 text-white shadow-xl sm:right-8">
-              <p className="text-3xl font-extrabold">2024</p>
-              <p className="mt-1 text-xs text-blue-100">Established</p>
+
+            {/* RIGHT CONTENT */}
+            <div className="pt-4 lg:pt-0">
+              <span className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-5 py-2 text-xs font-extrabold uppercase tracking-[0.2em] text-blue-700">
+                About Codecrest
+              </span>
+
+              <h2 className="mt-5 text-xl font-extrabold leading-tight text-slate-900 sm:text-2xl lg:text-3xl">
+                Your Trusted Partner for
+                <span className="block text-blue-700">
+                  Digital Success
+                </span>
+              </h2>
+
+              <p className="mt-6 text-base leading-8 text-slate-600">
+                Welcome to Codecrest Software Solutions, a trusted name in website
+                development and digital solutions. We help businesses of all sizes
+                build a strong online presence through professional websites,
+                innovative software, and customized digital services.
+              </p>
+
+              <Link
+                href="#contact"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-blue-700 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-blue-800"
+              >
+                CONTACT US <span>↗</span>
+              </Link>
+
+              <p className="mt-6 text-sm leading-8 text-slate-600 sm:text-base">
+                Welcome to Codecrest Software Solutions, where creativity,
+                technology and innovation come together to build meaningful
+                digital experiences.
+              </p>
+
+              <p className="mt-4 text-sm leading-8 text-slate-600 sm:text-base">
+                We help businesses establish a strong digital presence through
+                professional website development, eCommerce solutions, mobile
+                applications, graphics design and customized software.
+              </p>
+
+              <p className="mt-4 text-sm leading-8 text-slate-600 sm:text-base">
+                Our goal is to understand your business requirements and
+                deliver practical, modern and user-friendly digital solutions
+                that support your growth.
+              </p>
+
+              <a
+                href="#contact"
+                className="mt-8 inline-flex items-center gap-3 rounded-full bg-blue-700 px-8 py-4 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-1 hover:bg-blue-800"
+              >
+                LET&apos;S WORK TOGETHER
+                <span>↗</span>
+              </a>
             </div>
           </div>
 
-          <div className="pt-5 lg:pt-0">
-            <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-blue-700">
-              Why Choose Us
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">
-              We Build Brands That Win in the Digital World
-            </h2>
+          {/* WHY CHOOSE CODECREST */}
+          <div className="mt-24 overflow-hidden rounded-3xl bg-[#091a3b] px-7 py-12 text-white shadow-xl sm:px-12 lg:px-16">
+            <div className="grid items-center gap-10 lg:grid-cols-2">
 
-            <p className="mt-5 text-sm leading-8 text-slate-600 sm:text-base">
-              At Codecrest, we combine creativity and technology to help
-              businesses strengthen their digital presence. We focus on
-              understanding your goals and building solutions around your
-              requirements.
-            </p>
+              <div>
+                <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-cyan-300">
+                  Why Choose Us
+                </p>
 
-            <div className="mt-7 space-y-4">
-              {[
-                "Customized solutions for your business",
-                "Quality-focused development process",
-                "Creative design and modern technology",
-                "Communication and project support",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cyan-100 text-sm font-bold text-blue-700">
-                    ✓
+                <h3 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">
+                  Your Vision.
+                  <span className="block text-cyan-300">
+                    Our Technology.
                   </span>
-                  <p className="text-sm font-semibold text-slate-700">
-                    {item}
+                  Shared Success.
+                </h3>
+
+                <p className="mt-5 text-sm leading-8 text-slate-300 sm:text-base">
+                  We believe in building long-term relationships through
+                  thoughtful planning, quality development and dependable
+                  project communication.
+                </p>
+
+                <a
+                  href="#contact"
+                  className="mt-8 inline-flex rounded-full bg-cyan-400 px-8 py-4 text-sm font-extrabold text-slate-950 transition hover:-translate-y-1 hover:bg-cyan-300"
+                >
+                  CONTACT OUR TEAM ↗
+                </a>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="rounded-2xl border border-white/10 bg-white/10 p-6">
+                  <p className="text-3xl font-extrabold text-cyan-300">2024</p>
+                  <p className="mt-2 text-sm font-semibold text-slate-200">
+                    Established
                   </p>
                 </div>
-              ))}
-            </div>
 
-            <a
-              href="#contact"
-              className="mt-9 inline-flex rounded-full bg-blue-700 px-7 py-4 text-sm font-bold text-white transition hover:bg-blue-800"
-            >
-              KNOW MORE ↗
-            </a>
+                <div className="rounded-2xl border border-white/10 bg-white/10 p-6">
+                  <p className="text-3xl font-extrabold text-cyan-300">06</p>
+                  <p className="mt-2 text-sm font-semibold text-slate-200">
+                    Core Services
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-white/10 bg-white/10 p-6">
+                  <p className="text-3xl font-extrabold text-cyan-300">100%</p>
+                  <p className="mt-2 text-sm font-semibold text-slate-200">
+                    Quality Focus
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-white/10 bg-white/10 p-6">
+                  <p className="text-3xl font-extrabold text-cyan-300">24/7</p>
+                  <p className="mt-2 text-sm font-semibold text-slate-200">
+                    Online Enquiry
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1080,154 +1169,184 @@ export default function Home() {
       </div>
 
       {/* FOOTER */}
-      
-<footer className="relative overflow-hidden bg-[#020B20] px-5 pt-16 text-white">
+      <footer className="relative overflow-hidden bg-[#020B20] px-5 pt-16 text-white">
 
-  {/* Neon background effects */}
-  <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-cyan-500/10 blur-[100px]" />
-  <div className="pointer-events-none absolute -right-20 top-10 h-80 w-80 rounded-full bg-blue-500/20 blur-[100px]" />
+        <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-cyan-500/10 blur-[100px]" />
+        <div className="pointer-events-none absolute -right-20 top-10 h-80 w-80 rounded-full bg-blue-500/20 blur-[100px]" />
 
-  <div className="relative mx-auto max-w-7xl">
+        <div className="relative mx-auto max-w-7xl">
+          <div className="grid gap-12 border-b border-cyan-400/30 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
 
-    {/* Main Footer */}
-    <div className="grid gap-12 border-b border-cyan-400/30 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {/* COMPANY LOGO */}
+            <div>
+              <Image
+                src="/codecrest-logo-new.png"
+                alt="Codecrest Software Solutions"
+                width={220}
+                height={90}
+                unoptimized
+                style={{
+                  width: "220px",
+                  height: "90px",
+                  objectFit: "contain",
+                }}
+              />
 
-      {/* Company Logo */}
-      <div>
-        <Image
-          src="/codecrest-logo-new.png"
-          alt="Codecrest Software Solutions"
-          width={220}
-          height={90}
-          unoptimized
-          style={{
-            width: "220px",
-            height: "90px",
-            objectFit: "contain",
-          }}
-        />
+              <p className="mt-5 max-w-xs text-sm leading-7 text-slate-300">
+                We transform your ideas into powerful digital solutions.
+              </p>
 
-        <p className="mt-5 max-w-xs text-sm leading-7 text-slate-300">
-          We transform your ideas into powerful digital solutions.
-        </p>
+              <p className="mt-4 text-sm font-semibold text-cyan-300">
+                Technology for a smarter future.
+              </p>
 
-        <p className="mt-4 text-sm font-semibold text-cyan-300">
-          Technology for a smarter future.
-        </p>
+              <div className="mt-6 flex gap-3">
+                <a
+                  href="https://www.facebook.com/share/1DYYN8FfYh/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-400/60 text-sm font-bold text-cyan-300 transition hover:bg-cyan-400 hover:text-slate-950"
+                >
+                  f
+                </a>
 
-        <div className="mt-6 flex gap-3">
-          <a href="https://www.facebook.com/share/1DYYN8FfYh/"
-            target="_blank" rel="noopener noreferrer"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-400/60 text-sm font-bold text-cyan-300 transition hover:bg-cyan-400 hover:text-slate-950">
-            f
-          </a>
+                <a
+                  href="https://www.instagram.com/rishab__ofc?evlk=bTRpNXd6NWMxYXQw"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-400/60 text-xs font-bold text-cyan-300 transition hover:bg-cyan-400 hover:text-slate-950"
+                >
+                  IG
+                </a>
+              </div>
+            </div>
 
-          <a href="https://www.instagram.com/rishab__ofc?evlk=bTRpNXd6NWMxYXQw"
-            target="_blank" rel="noopener noreferrer"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-400/60 text-xs font-bold text-cyan-300 transition hover:bg-cyan-400 hover:text-slate-950">
-            IG
-          </a>
+            {/* SERVICES */}
+            <div>
+              <h3 className="text-lg font-bold">
+                <span className="mr-2 text-cyan-400">⚙</span>
+                Our Services
+              </h3>
+              <div className="mt-2 h-1 w-14 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
+
+              <ul className="mt-6 space-y-4 text-sm text-slate-300">
+                {services.map((service) => (
+                  <li key={service.no}>
+                    <a
+                      href="#services"
+                      className="group flex items-center gap-3 transition hover:translate-x-1 hover:text-cyan-300"
+                    >
+                      <span className="text-cyan-400">›</span>
+                      {service.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* QUICK LINKS */}
+            <div>
+              <h3 className="text-lg font-bold">
+                <span className="mr-2 text-cyan-400">⌁</span>
+                Quick Links
+              </h3>
+              <div className="mt-2 h-1 w-14 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
+
+              <ul className="mt-6 space-y-4 text-sm text-slate-300">
+                <li>
+                  {/* UPDATED FOOTER ABOUT US LINK */}
+                  <Link href="/about" className="transition hover:text-cyan-300">
+                    ⌂　About Us
+                  </Link>
+                </li>
+                <li>
+                  <a href="#projects" className="transition hover:text-cyan-300">
+                    ▣　Our Projects
+                  </a>
+                </li>
+                <li>
+                  <Link href="/portfolio" className="transition hover:text-cyan-300">
+  ▧　Creative Portfolio
+</Link>
+                </li>
+                <li>
+                  <a href="#faq" className="transition hover:text-cyan-300">
+                    ⓘ　FAQ
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact" className="transition hover:text-cyan-300">
+                    ✉　Contact Us
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* CONTACT */}
+            <div>
+              <h3 className="text-lg font-bold">
+                <span className="mr-2 text-cyan-400">➤</span>
+                Contact Us
+              </h3>
+              <div className="mt-2 h-1 w-14 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
+
+              <div className="mt-6 space-y-5 text-sm leading-6 text-slate-300">
+                <p>
+                  <span className="mr-3 text-lg text-cyan-400">📍</span>
+                  972/9, Indira Nagar,
+                  <br />
+                  Lucknow, 226016
+                </p>
+
+                <a
+                  href="tel:+917766942151"
+                  className="block transition hover:text-cyan-300"
+                >
+                  <span className="mr-3 text-cyan-400">☎</span>
+                  +91 7766942151
+                </a>
+
+                <a
+                  href="tel:+917007498505"
+                  className="block transition hover:text-cyan-300"
+                >
+                  <span className="mr-3 text-cyan-400">☎</span>
+                  +91 7007498505
+                </a>
+
+                <a
+                  href="mailto:developercodecrest@gmail.com"
+                  className="block break-all transition hover:text-cyan-300"
+                >
+                  <span className="mr-3 text-cyan-400">✉</span>
+                  developercodecrest@gmail.com
+                </a>
+
+                <a
+                  href="https://wa.me/917766942151"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3 font-bold text-slate-950 shadow-[0_0_22px_rgba(34,211,238,0.35)] transition hover:scale-105"
+                >
+                  ☎ Chat on WhatsApp ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* COPYRIGHT */}
+          <div className="flex flex-col items-center justify-between gap-4 py-7 text-center text-xs text-slate-400 sm:flex-row sm:text-left">
+            <p>
+              © 2026 Codecrest Software Solutions. All Rights Reserved.
+            </p>
+
+            <p>
+              Designed for a smarter digital future.
+              <span className="ml-2 text-lg text-cyan-400">♡</span>
+            </p>
+          </div>
         </div>
-      </div>
-
-      {/* Services */}
-      <div>
-        <h3 className="text-lg font-bold">
-          <span className="mr-2 text-cyan-400">⚙</span>
-          Our Services
-        </h3>
-        <div className="mt-2 h-1 w-14 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
-
-        <ul className="mt-6 space-y-4 text-sm text-slate-300">
-          {services.map((service) => (
-            <li key={service.no}>
-              <a href="#services"
-                className="group flex items-center gap-3 transition hover:translate-x-1 hover:text-cyan-300">
-                <span className="text-cyan-400">›</span>
-                {service.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Quick Links */}
-      <div>
-        <h3 className="text-lg font-bold">
-          <span className="mr-2 text-cyan-400">⌁</span>
-          Quick Links
-        </h3>
-        <div className="mt-2 h-1 w-14 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
-
-        <ul className="mt-6 space-y-4 text-sm text-slate-300">
-          <li><a href="#why-us" className="transition hover:text-cyan-300">⌂　About Us</a></li>
-          <li><a href="#projects" className="transition hover:text-cyan-300">▣　Our Projects</a></li>
-          <li><a href="#portfolio" className="transition hover:text-cyan-300">▧　Creative Portfolio</a></li>
-          <li><a href="#faq" className="transition hover:text-cyan-300">ⓘ　FAQ</a></li>
-          <li><a href="#contact" className="transition hover:text-cyan-300">✉　Contact Us</a></li>
-        </ul>
-      </div>
-
-      {/* Contact */}
-      <div>
-        <h3 className="text-lg font-bold">
-          <span className="mr-2 text-cyan-400">➤</span>
-          Contact Us
-        </h3>
-        <div className="mt-2 h-1 w-14 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
-
-        <div className="mt-6 space-y-5 text-sm leading-6 text-slate-300">
-          <p>
-            <span className="mr-3 text-lg text-cyan-400">📍</span>
-            972/9, Indira Nagar,<br />
-            Lucknow, 226016
-          </p>
-
-          <a href="tel:+917766942151"
-            className="block transition hover:text-cyan-300">
-            <span className="mr-3 text-cyan-400">☎</span>
-            +91 7766942151
-          </a>
-          <a href="tel:+917007498505"
-  className="block transition hover:text-cyan-300">
-  <span className="mr-3 text-cyan-400">☎</span>
-  +91 7007498505
-</a>
-
-          <a href="mailto:developercodecrest@gmail.com"
-            className="block break-all transition hover:text-cyan-300">
-            <span className="mr-3 text-cyan-400">✉</span>
-            developercodecrest@gmail.com
-          </a>
-
-          <a
-            href="https://wa.me/917766942151"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3 font-bold text-slate-950 shadow-[0_0_22px_rgba(34,211,238,0.35)] transition hover:scale-105"
-          >
-            ☎ Chat on WhatsApp ↗
-          </a>
-        </div>
-      </div>
-
-    </div>
-
-    {/* Copyright */}
-    <div className="flex flex-col items-center justify-between gap-4 py-7 text-center text-xs text-slate-400 sm:flex-row sm:text-left">
-      <p>
-        © 2026 Codecrest Software Solutions. All Rights Reserved.
-      </p>
-
-      <p>
-        Designed for a smarter digital future.
-        <span className="ml-2 text-lg text-cyan-400">♡</span>
-      </p>
-    </div>
-
-  </div>
-</footer>
-
+      </footer>
 
       {/* LOGO SLIDER ANIMATION */}
       <style jsx>{`
