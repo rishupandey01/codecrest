@@ -36,7 +36,7 @@ export default function Header({ services, projects }: HeaderProps) {
         {/* LOGO */}
         <Link href="/" className="flex shrink-0 items-center">
           <Image
-            src="/codecrest-logo-new.png"
+            src="/codecrest-logo.png"
             alt="Codecrest Software Solutions"
             width={220}
             height={90}
@@ -78,7 +78,7 @@ export default function Header({ services, projects }: HeaderProps) {
               className="flex items-center gap-2 whitespace-nowrap transition-colors hover:text-blue-600"
             >
               Services &amp; Projects
-              <span className="text-xs">▼</span>
+              <span className="text-xs">â–¼</span>
             </button>
 
             {isMenuOpen && (
@@ -122,7 +122,7 @@ export default function Header({ services, projects }: HeaderProps) {
                     onClick={() => setIsMenuOpen(false)}
                     className="block px-5 py-2.5 font-bold text-blue-700 hover:bg-blue-50"
                   >
-                    Explore Full Portfolio →
+                    Explore Full Portfolio â†’
                   </Link>
                 </div>
               </div>
@@ -141,7 +141,7 @@ export default function Header({ services, projects }: HeaderProps) {
               className="flex items-center gap-2 whitespace-nowrap transition-colors hover:text-blue-600"
             >
               Hire
-              <span className="text-xs">▼</span>
+              <span className="text-xs">â–¼</span>
             </button>
 
             <div className="invisible absolute left-0 top-full z-[100] w-[300px] rounded-xl border border-slate-200 bg-white p-2 opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:opacity-100">
@@ -176,7 +176,7 @@ export default function Header({ services, projects }: HeaderProps) {
           href="/contact"
           className="shrink-0 whitespace-nowrap rounded-full bg-blue-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-800 sm:text-sm"
         >
-          GET A PROPOSAL ↗
+          GET A PROPOSAL â†—
         </Link>
       </div>
 
@@ -198,3 +198,4 @@ export default function Header({ services, projects }: HeaderProps) {
     </header>
   );
 }
+
