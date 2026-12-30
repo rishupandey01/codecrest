@@ -1,1413 +1,1131 @@
+
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
-import { useState } from "react";
-import ContactForm from "./ContactForm";
+import ConsultationSupport from "./ConsultationSupport";
 
-const services = [
-  {
-    title: "Business Website Development",
-    desc: "Beautiful, responsive websites designed to help your business grow.",
-    icon: "🌐",
-    no: "01",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=90",
-  },
-  {
-    title: "eCommerce Development",
-    desc: "Online stores with smooth shopping experiences and modern features.",
-    icon: "🛒",
-    no: "02",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=90",
-  },
-  {
-    title: "Mobile App Development",
-    desc: "User-friendly Android applications built around your requirements.",
-    icon: "📱",
-    no: "03",
-    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=90",
-  },
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import {
+  FiChevronDown,
+  FiCode,
+  FiMenu,
+  FiMonitor,
+  FiShoppingCart,
+  FiSmartphone,
+  FiTrendingUp,
+  FiX,
+} from "react-icons/fi";
+
+const orbitNodes = [
+  { label: "BUSINESS WEBSITE", icon: FiMonitor, position: "top-0 left-1/2 -translate-x-1/2" },
+  { label: "ECOMMERCE", icon: FiShoppingCart, position: "top-1/2 right-0 -translate-y-1/2" },
+  { label: "MOBILE APP", icon: FiSmartphone, position: "bottom-0 right-[4%]" },
+  { label: "DIGITAL MARKETING", icon: FiTrendingUp, position: "bottom-0 left-[4%]" },
+  { label: "SOFTWARE", icon: FiCode, position: "top-1/2 left-0 -translate-y-1/2" },
+];
+
+const capabilityCards = [
   {
     title: "Digital Marketing",
-    desc: "Build your online presence and reach the right audience.",
-    icon: "📈",
-    no: "04",
-    image: "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?auto=format&fit=crop&w=1200&q=90",
+    description: "Grow your business online with smart digital marketing strategies, campaigns, and lead generation.",
+    icon: FiTrendingUp,
+    accent: true,
   },
   {
-    title: "Graphics Design",
-    desc: "Creative visuals and intuitive interfaces for your brand.",
-    icon: "🎨",
-    no: "05",
-    image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=90",
-  },
-  {
-    title: "Software Development",
-    desc: "Customized software and database solutions for your business.",
-    icon: "⚙️",
-    no: "06",
-    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=90",
-  },
-];
-
-const projects = [
-  {
-    title: "Fashion Store",
-    category: "Development",
-    desc: "A modern and responsive online fashion store designed for a smooth shopping experience.",
-    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=90",
-  },
-  {
-    title: "Healthcare App",
-    category: "UI/UX",
-    desc: "A smart healthcare application interface designed to make digital healthcare easier.",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=90",
-  },
-  {
-    title: "Dream Home",
-    category: "Development",
-    desc: "A premium real estate website concept with an elegant property browsing experience.",
-    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=90",
-  },
-  {
-    title: "Business Dashboard",
-    category: "Designing",
-    desc: "A powerful dashboard concept for business analytics and data management.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=90",
-  },
-  {
-    title: "Brand Identity",
-    category: "Graphics",
-    desc: "A creative brand identity concept designed to build a memorable business presence.",
-    image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=90",
-  },
-  {
-    title: "Marketing Campaign",
-    category: "Graphics",
-    desc: "A creative digital marketing campaign concept for a stronger online presence.",
-    image: "https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=1200&q=90",
-  },
-];
-
-const portfolioProjects = [
-  {
-    title: "Business Website Design",
-    category: "WEB DEVELOPMENT",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=90",
+    title: "App Development",
+    description: "Powerful and user-friendly mobile applications designed for your business needs.",
+    icon: FiSmartphone,
+    accent: false,
   },
   {
     title: "E-commerce Development",
-    category: "ONLINE STORE",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=90",
+    description: "Build modern online stores with smooth shopping experiences and powerful e-commerce features.",
+    icon: FiShoppingCart,
+    accent: false,
   },
   {
-    title: "Mobile App Design",
-    category: "APP DEVELOPMENT",
-    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=90",
+    title: "Website Development",
+    description: "Professional, responsive and modern websites to take your business to the next level.",
+    icon: FiMonitor,
+    accent: true,
   },
 ];
 
-const faqs = [
+const serviceImages = [
   {
-    q: "What services does Codecrest Software Solutions provide?",
-    a: "We provide website development, e-commerce development, Android app development, software solutions, UI/UX design, graphics design and digital marketing.",
+    no: "01",
+    title: "Business Website Development",
+    image: "/images/services/codecrest-main.webp",
+    width: 750,
+    height: 1125,
   },
   {
-    q: "How can I start a project with Codecrest?",
-    a: "You can contact us through the enquiry form, phone or WhatsApp. Share your requirements and our team can discuss the next steps with you.",
+    no: "02",
+    title: "eCommerce Development",
+    image: "/images/ecommerce-development.png",
+    width: 750,
+    height: 938,
   },
   {
-    q: "Will my website work on mobile devices?",
-    a: "Yes. We aim to build responsive websites that adapt to desktop, tablet and mobile screen sizes.",
+    no: "03",
+    title: "Mobile App Development",
+    image: "/images/services/mobile-app.webp",
+    width: 333,
+    height: 452,
   },
   {
-    q: "Can you create a website according to my business needs?",
-    a: "Yes. We can discuss your business requirements and plan a suitable website or software solution.",
+    no: "04",
+    title: "Bulk Message Service",
+    image: "/images/services/bulk-message.webp",
+    width: 333,
+    height: 453,
   },
   {
-    q: "How can I get a project estimate?",
-    a: "Send us your project details through the contact form. We can discuss the scope and provide an estimate after understanding your requirements.",
+    no: "05",
+    title: "Digital Marketing",
+    image: "/images/digital-marketing.png",
+    width: 750,
+    height: 1061,
+  },
+  {
+    no: "06",
+    title: "Festival Social Media Design",
+    image: "/images/festival-social-media-design.png",
+    width: 750,
+    height: 938,
   },
 ];
 
-const categories = ["All", "Development", "Designing", "UI/UX", "Graphics"];
+type Particle = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  radius: number;
+  color: string;
+};
 
-const logoConcepts = [
-  {
-    name: "Creative Crest",
-    initials: "CC",
-    type: "Corporate Identity",
-    style: "from-blue-500 to-indigo-800",
-    image: "/codecrest-logo-assets/creative-crest.png",
-  },
-  {
-    name: "Bright Roots",
-    initials: "BR",
-    type: "Business Branding",
-    style: "from-orange-400 to-rose-700",
-    image: "/codecrest-logo-assets/bright-roots.png",
-  },
-  {
-    name: "Nexora",
-    initials: "NX",
-    type: "Technology Brand",
-    style: "from-cyan-400 to-blue-800",
-    image: "/codecrest-logo-assets/nexora.png.png",
-  },
-  {
-    name: "Digi Vision",
-    initials: "DV",
-    type: "Digital Identity",
-    style: "from-violet-500 to-purple-900",
-    image: "/codecrest-logo-assets/digi-vision.png",
-  },
-  {
-    name: "Markova",
-    initials: "MK",
-    type: "Modern Branding",
-    style: "from-emerald-400 to-teal-800",
-    image: "/codecrest-logo-assets/markova.png",
-  },
-  {
-    name: "Studio Tech",
-    initials: "ST",
-    type: "Creative Studio",
-    style: "from-pink-500 to-fuchsia-900",
-    image: "/codecrest-logo-assets/studio-tech.png",
-  },
-  {
-    name: "Urban Pixel",
-    initials: "UP",
-    type: "Creative Agency",
-    style: "from-amber-400 to-orange-800",
-    image: "/codecrest-logo-assets/urban-pixel.png",
-  },
-  {
-    name: "Apex Digital",
-    initials: "AX",
-    type: "Digital Solutions",
-    style: "from-sky-400 to-indigo-900",
-    image: "/codecrest-logo-assets/apex-digital.png",
-  },
-];
+type Ripple = {
+  x: number;
+  y: number;
+  radius: number;
+  alpha: number;
+};
 
 export default function Home() {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [portfolioIndex, setPortfolioIndex] = useState(0);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
-  const filteredProjects =
-    activeCategory === "All"
-      ? projects
-      : projects.filter((project) => project.category === activeCategory);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const hero = canvas.parentElement;
+    if (!hero) return;
+
+    const context = canvas.getContext("2d");
+    if (!context) return;
+
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+
+    const mouse = { x: -1000, y: -1000 };
+    let particles: Particle[] = [];
+    let ripples: Ripple[] = [];
+
+    const colors = [
+      "rgba(34,211,238,0.95)",
+      "rgba(37,99,235,0.95)",
+      "rgba(168,85,247,0.95)",
+    ];
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      width = hero.clientWidth;
+      height = hero.clientHeight;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = Math.min(Math.floor((width * height) / 6500), 150);
+
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        radius: Math.random() * 1.8 + 1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+      }));
+    };
+
+    const onMove = (event: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = event.clientX - rect.left;
+      mouse.y = event.clientY - rect.top;
+    };
+
+    const onLeave = () => {
+      mouse.x = -1000;
+      mouse.y = -1000;
+    };
+
+    const onClick = (event: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+
+      ripples.push({
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top,
+        radius: 0,
+        alpha: 1,
+      });
+    };
+
+    const animate = () => {
+      context.clearRect(0, 0, width, height);
+
+      particles.forEach((particle, index) => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        if (particle.x < 0 || particle.x > width) particle.vx *= -1;
+        if (particle.y < 0 || particle.y > height) particle.vy *= -1;
+
+        context.beginPath();
+        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        context.fillStyle = particle.color;
+        context.shadowBlur = 12;
+        context.shadowColor = particle.color;
+        context.fill();
+        context.shadowBlur = 0;
+
+        for (let next = index + 1; next < particles.length; next++) {
+          const other = particles[next];
+          const dx = particle.x - other.x;
+          const dy = particle.y - other.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          if (distance < 135) {
+            const opacity = (1 - distance / 135) * 0.45;
+
+            context.beginPath();
+            context.moveTo(particle.x, particle.y);
+            context.lineTo(other.x, other.y);
+            context.strokeStyle = `rgba(37,99,235,${opacity})`;
+            context.lineWidth = 0.8;
+            context.stroke();
+          }
+        }
+
+        const dx = particle.x - mouse.x;
+        const dy = particle.y - mouse.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 180) {
+          context.beginPath();
+          context.moveTo(particle.x, particle.y);
+          context.lineTo(mouse.x, mouse.y);
+          context.strokeStyle = `rgba(34,211,238,${(1 - distance / 180) * 0.8})`;
+          context.lineWidth = 1.2;
+          context.stroke();
+        }
+      });
+
+      ripples = ripples.filter((ripple) => ripple.alpha > 0);
+
+      ripples.forEach((ripple) => {
+        ripple.radius += 2.5;
+        ripple.alpha -= 0.012;
+
+        [1, 0.65, 0.3].forEach((scale) => {
+          context.beginPath();
+          context.arc(
+            ripple.x,
+            ripple.y,
+            ripple.radius * scale,
+            0,
+            Math.PI * 2
+          );
+
+          context.strokeStyle = `rgba(34,211,238,${ripple.alpha * scale})`;
+          context.lineWidth = 1.5;
+          context.shadowBlur = 12;
+          context.shadowColor = "#22d3ee";
+          context.stroke();
+          context.shadowBlur = 0;
+        });
+      });
+
+      frame = requestAnimationFrame(animate);
+    };
+
+    resize();
+    animate();
+
+    window.addEventListener("resize", resize);
+    canvas.addEventListener("pointermove", onMove);
+    canvas.addEventListener("pointerleave", onLeave);
+    canvas.addEventListener("pointerdown", onClick);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", resize);
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerleave", onLeave);
+      canvas.removeEventListener("pointerdown", onClick);
+    };
+  }, []);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-white text-slate-900">
+    <main className="min-h-screen overflow-x-hidden bg-white">
 
       {/* HEADER */}
-      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-[90px] max-w-7xl items-center justify-between gap-3 px-4 lg:px-8">
+      <header className="main-header sticky top-0 z-50 border-b border-slate-100 bg-white shadow-sm">
+        <div className="mx-auto flex h-[100px] max-w-[1180px] items-center justify-between px-5 xl:px-0">
 
-          {/* LOGO */}
-          <a href="#home" className="flex shrink-0 items-center">
+          <Link href="/" aria-label="Codecrest home">
             <Image
-              src="/codecrest-logo-new.png"
+              src="/codecrest-logo.png"
               alt="Codecrest Software Solutions"
-              width={220}
-              height={90}
+              width={180}
+              height={74}
               priority
               unoptimized
-              style={{
-                width: "220px",
-                height: "90px",
-                objectFit: "contain",
-              }}
+              className="h-[74px] w-[180px] object-contain"
             />
-          </a>
+          </Link>
 
-          {/* DESKTOP NAVIGATION */}
-          <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-700 lg:flex">
-            <a href="#home" className="transition hover:text-blue-600">
+          <nav className="hidden items-center gap-7 text-[14px] font-semibold text-slate-800 lg:flex">
+
+            <a href="#home" className="transition hover:text-purple-700">
               Home
             </a>
 
-            {/* UPDATED ABOUT US LINK */}
-            <Link href="/about" className="transition hover:text-blue-600">
+            <Link href="/about" className="transition hover:text-purple-700">
               About Us
             </Link>
 
             <div
-              className="group relative"
-              onMouseEnter={() => setIsMenuOpen(true)}
-              onMouseLeave={() => setIsMenuOpen(false)}
+              className="relative"
+              onMouseEnter={() => setDropdownOpen(true)}
+              onMouseLeave={() => setDropdownOpen(false)}
             >
               <button
                 type="button"
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                aria-expanded={isMenuOpen}
-                className="flex items-center gap-2 transition hover:text-blue-600"
+                onClick={() => setDropdownOpen((open) => !open)}
+                className="flex items-center gap-1.5 transition hover:text-purple-700"
               >
                 Service &amp; Projects
-                <span className="text-xs">▼</span>
+                <FiChevronDown className="h-3 w-3" />
               </button>
 
-              {isMenuOpen && (
-                <div className="absolute left-0 top-full z-[100] w-[340px] overflow-hidden rounded-xl border border-slate-200 bg-white py-2 shadow-2xl">
-                  <div className="max-h-[360px] overflow-y-auto">
-                    <p className="px-5 py-2 text-xs font-extrabold uppercase tracking-widest text-blue-600">
-                      Our Services
-                    </p>
-
-                    {services.map((service) => (
+              {dropdownOpen && (
+                <div className="absolute left-1/2 top-full w-[235px] -translate-x-1/2 pt-4">
+                  <div className="rounded-xl border border-purple-100 bg-white py-2 shadow-2xl">
+                    {serviceImages.map((item) => (
                       <a
-                        key={service.no}
+                        key={item.no}
                         href="#services"
-                        onClick={() => setIsMenuOpen(false)}
-                        className="flex items-center gap-3 px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-blue-50 hover:pl-7 hover:text-blue-700"
+                        onClick={() => setDropdownOpen(false)}
+                        className="block px-5 py-2.5 text-sm text-slate-700 transition hover:bg-purple-50 hover:text-purple-700"
                       >
-                        <span>{service.icon}</span>
-                        {service.title}
+                        {item.title}
                       </a>
                     ))}
 
-                    <div className="my-2 border-t border-slate-100" />
-
-                    <p className="px-5 py-2 text-xs font-extrabold uppercase tracking-widest text-blue-600">
-                      Our Projects
-                    </p>
-
-                    {projects.map((project) => (
-                      <a
-                        key={project.title}
-                        href="#projects"
-                        onClick={() => setIsMenuOpen(false)}
-                        className="block px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-blue-50 hover:pl-7 hover:text-blue-700"
-                      >
-                        {project.title}
-                      </a>
-                    ))}
-
-                    <div className="my-2 border-t border-slate-100" />
-
-                   <Link
-  href="/portfolio"
-  onClick={() => setIsMenuOpen(false)}
-  className="block px-5 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50"
->
-  Explore Full Portfolio →
-</Link>
-                    
+                    <Link
+                      href="/projects"
+                      onClick={() => setDropdownOpen(false)}
+                      className="block px-5 py-2.5 text-sm font-semibold text-purple-700 transition hover:bg-purple-50"
+                    >
+                      Recent Projects
+                    </Link>
                   </div>
                 </div>
               )}
             </div>
 
-            <Link href="/portfolio" className="transition hover:text-orange-500">
-  Portfolio
-</Link>
+            <Link href="/portfolio" className="transition hover:text-purple-700">
+              Portfolio
+            </Link>
 
-            <a href="/hire" className="transition hover:text-blue-600">
+            <Link href="/hire" className="transition hover:text-purple-700">
               Hire
-            </a>
+            </Link>
 
-            <a href="#faq" className="transition hover:text-blue-600">
+            <Link href="/faq" className="transition hover:text-purple-700">
               FAQ
-            </a>
+            </Link>
           </nav>
 
           {/* PROPOSAL BUTTON */}
-          <a
-            href="#contact"
-            className="shrink-0 rounded-full bg-blue-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-800 sm:text-sm"
+          <div className="hidden lg:block">
+            <Link
+              href="/contact"
+              className="rounded-full bg-gradient-to-r from-purple-700 to-violet-600 px-6 py-3 text-[13px] font-bold uppercase text-white shadow-md shadow-purple-200 transition hover:-translate-y-1"
+            >
+              Get A Proposal ↗
+            </Link>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((open) => !open)}
+            className="rounded-lg p-2 text-slate-800 hover:bg-purple-50 lg:hidden"
+            aria-label="Toggle menu"
           >
-            GET A PROPOSAL ↗
-          </a>
+            {mobileOpen ? (
+              <FiX className="h-6 w-6" />
+            ) : (
+              <FiMenu className="h-6 w-6" />
+            )}
+          </button>
         </div>
 
-        {/* MOBILE NAVIGATION */}
-        <nav className="flex gap-6 overflow-x-auto border-t border-slate-100 px-5 py-3 text-xs font-semibold text-slate-600 lg:hidden">
-          {[
-            { name: "Home", href: "#home" },
-            { name: "About Us", href: "/about" },
-            { name: "Services", href: "#services" },
-            { name: "Projects", href: "#projects" },
-            { name: "Portfolio", href: "/portfolio" },
-            { name: "Hire", href: "/hire" },
-            { name: "FAQ", href: "#faq" },
-            { name: "Contact", href: "#contact" },
-          ].map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              className="shrink-0 hover:text-blue-600"
-            >
-              {item.name}
-            </a>
-          ))}
-        </nav>
+        {mobileOpen && (
+          <nav className="border-t border-slate-100 bg-white px-5 py-4 shadow-xl lg:hidden">
+            <div className="mx-auto flex max-w-[1180px] flex-col space-y-1">
+              {[
+                ["Home", "/"],
+                ["About Us", "/about"],
+                ["Services", "#services"],
+                ["Recent Projects", "/projects"],
+                ["Portfolio", "/portfolio"],
+                ["Hire", "/hire"],
+                ["FAQ", "/faq"],
+                ["Get A Proposal", "/contact"],
+              ].map(([name, href]) => (
+                <a
+                  key={name}
+                  href={href}
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-lg px-3 py-2.5 font-semibold text-slate-800 hover:bg-purple-50"
+                >
+                  {name}
+                </a>
+              ))}
+            </div>
+          </nav>
+        )}
       </header>
 
-      {/* HERO */}
+      {/* HOME HERO */}
       <section
         id="home"
-        className="relative isolate overflow-hidden bg-[#09142d] text-white"
+        className="relative min-h-[680px] overflow-hidden bg-[#030817] text-white"
       >
-        <div className="absolute inset-0 -z-20">
-          <Image
-            src="/codecrest-banner.png"
-            alt="Codecrest digital solutions"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover opacity-35"
-          />
-        </div>
+        <canvas
+          ref={canvasRef}
+          className="pointer-events-auto absolute inset-0 z-0 h-full w-full"
+        />
 
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#08132b] via-[#0c1c3b]/95 to-[#102d55]/80" />
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_80%_50%,rgba(37,99,235,0.13),transparent_40%),radial-gradient(circle_at_95%_80%,rgba(168,85,247,0.13),transparent_35%)]" />
 
-        <div className="mx-auto grid min-h-[590px] max-w-7xl items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:px-8">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-cyan-300">
-              Codecrest Software Solutions
+        <div className="relative z-10 mx-auto grid min-h-[680px] max-w-[1180px] grid-cols-1 items-center gap-8 px-5 py-16 md:grid-cols-2 xl:px-0">
+
+          <div className="relative z-10">
+
+            <p className="mb-7 text-[14px] font-bold uppercase tracking-[0.19em] text-cyan-400">
+              CODECREST SOFTWARE SOLUTIONS
             </p>
 
-            <h1 className="mt-6 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
-              We Build Brands That Win in the
-              <span className="block text-cyan-300">Digital World.</span>
+            <h1 className="max-w-[570px] text-[42px] font-extrabold leading-[1.16] tracking-[-0.035em] text-white sm:text-[52px] lg:text-[62px]">
+              We Build Brands
+              <br />
+              That Win in the
+              <br />
+              <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                Digital World.
+              </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-sm leading-8 text-slate-300 sm:text-base">
-              We help businesses grow with modern websites, mobile applications,
-              software solutions and digital marketing. Let&apos;s turn your ideas
-              into meaningful digital experiences.
+            <p className="mt-7 max-w-[610px] text-[15px] leading-7 text-slate-300 sm:text-[16px]">
+              We help businesses grow with modern websites, mobile
+              applications, software solutions and digital marketing.
+              Let&apos;s turn your ideas into meaningful digital experiences.
             </p>
 
-            <div className="mt-9 flex flex-wrap gap-4">
-              <a
-                href="#contact"
-                className="rounded-full bg-cyan-400 px-7 py-4 text-sm font-extrabold text-slate-950 transition hover:-translate-y-1 hover:bg-cyan-300"
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+
+              <Link
+                href="/contact"
+                className="rounded-full bg-cyan-500 px-7 py-4 text-[13px] font-bold uppercase text-white shadow-[0_0_25px_rgba(34,211,238,.22)] transition hover:bg-cyan-400"
               >
-                START YOUR PROJECT ↗
-              </a>
+                Start Your Project →
+              </Link>
 
               <a
                 href="#services"
-                className="rounded-full border border-white/40 px-7 py-4 text-sm font-bold text-white transition hover:bg-white hover:text-slate-900"
+                className="rounded-full border border-purple-400/60 px-7 py-4 text-[13px] font-bold uppercase text-white transition hover:border-purple-300 hover:bg-purple-500/10"
               >
-                EXPLORE SERVICES
+                Explore Services
               </a>
             </div>
 
-            <div className="mt-12 flex flex-wrap gap-10 border-t border-white/20 pt-7">
+            <div className="mt-12 flex flex-wrap gap-7 border-t border-white/15 pt-7 sm:gap-9">
+
               <div>
-                <p className="text-2xl font-extrabold text-cyan-300">2024</p>
-                <p className="mt-1 text-xs text-slate-400">Established</p>
-              </div>
-              <div>
-                <p className="text-2xl font-extrabold text-cyan-300">06</p>
-                <p className="mt-1 text-xs text-slate-400">Core Services</p>
-              </div>
-              <div>
-                <p className="text-2xl font-extrabold text-cyan-300">100%</p>
-                <p className="mt-1 text-xs text-slate-400">Quality Focus</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-xl">
-            <div className="absolute -inset-5 rounded-3xl bg-cyan-400/20 blur-3xl" />
-            <div className="relative rounded-3xl border border-white/20 bg-white/10 p-3 shadow-2xl backdrop-blur-sm">
-              <div className="relative aspect-[5/4] overflow-hidden rounded-2xl">
-                <Image
-                  src="/codecrest-banner.png"
-                  alt="Digital technology and creative solutions"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 550px"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07142c]/80 to-transparent" />
-                <div className="absolute bottom-6 left-6">
-                  <p className="text-xs font-bold uppercase tracking-widest text-cyan-300">
-                    Ideas Into Reality
-                  </p>
-                  <p className="mt-2 text-2xl font-extrabold">
-                    Your Digital Growth Partner
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ABOUT US SECTION */}
-      <section
-        id="why-us"
-        className="relative overflow-hidden bg-slate-50 px-5 py-20 sm:py-24"
-      >
-        <div className="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-blue-200/40 blur-3xl" />
-        <div className="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-cyan-200/30 blur-3xl" />
-
-        <div className="relative mx-auto max-w-7xl lg:px-8">
-
-          {/* ABOUT INTRO */}
-          <div className="grid items-center gap-14 lg:grid-cols-2">
-
-            {/* LEFT IMAGE */}
-            <div className="relative">
-              <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border-4 border-white bg-slate-200 shadow-2xl">
-                <Image
-                  src="/about-team.png"
-                  alt="Codecrest Software Solutions"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 600px"
-                  className="object-cover"
-                />
-              </div>
-
-              <div className="absolute -bottom-6 right-4 rounded-2xl bg-blue-700 px-7 py-5 text-white shadow-xl sm:right-8">
-                <p className="text-3xl font-extrabold">2024</p>
-                <p className="mt-1 text-xs font-semibold text-blue-100">
+                <h3 className="text-[29px] font-extrabold text-cyan-400">
+                  2024
+                </h3>
+                <p className="mt-1 text-[13px] text-slate-300">
                   Established
                 </p>
               </div>
-            </div>
 
-            {/* RIGHT CONTENT */}
-            <div className="pt-4 lg:pt-0">
-              <span className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-5 py-2 text-xs font-extrabold uppercase tracking-[0.2em] text-blue-700">
-                About Codecrest
-              </span>
-
-              <h2 className="mt-5 text-xl font-extrabold leading-tight text-slate-900 sm:text-2xl lg:text-3xl">
-                Your Trusted Partner for
-                <span className="block text-blue-700">
-                  Digital Success
-                </span>
-              </h2>
-
-              <p className="mt-6 text-base leading-8 text-slate-600">
-                Welcome to Codecrest Software Solutions, a trusted name in website
-                development and digital solutions. We help businesses of all sizes
-                build a strong online presence through professional websites,
-                innovative software, and customized digital services.
-              </p>
-
-              <Link
-                href="#contact"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-blue-700 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-blue-800"
-              >
-                CONTACT US <span>↗</span>
-              </Link>
-
-              <p className="mt-6 text-sm leading-8 text-slate-600 sm:text-base">
-                Welcome to Codecrest Software Solutions, where creativity,
-                technology and innovation come together to build meaningful
-                digital experiences.
-              </p>
-
-              <p className="mt-4 text-sm leading-8 text-slate-600 sm:text-base">
-                We help businesses establish a strong digital presence through
-                professional website development, eCommerce solutions, mobile
-                applications, graphics design and customized software.
-              </p>
-
-              <p className="mt-4 text-sm leading-8 text-slate-600 sm:text-base">
-                Our goal is to understand your business requirements and
-                deliver practical, modern and user-friendly digital solutions
-                that support your growth.
-              </p>
-
-              <a
-                href="#contact"
-                className="mt-8 inline-flex items-center gap-3 rounded-full bg-blue-700 px-8 py-4 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-1 hover:bg-blue-800"
-              >
-                LET&apos;S WORK TOGETHER
-                <span>↗</span>
-              </a>
-            </div>
-          </div>
-
-          {/* WHY CHOOSE CODECREST */}
-          <div className="mt-24 overflow-hidden rounded-3xl bg-[#091a3b] px-7 py-12 text-white shadow-xl sm:px-12 lg:px-16">
-            <div className="grid items-center gap-10 lg:grid-cols-2">
-
-              <div>
-                <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-cyan-300">
-                  Why Choose Us
-                </p>
-
-                <h3 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">
-                  Your Vision.
-                  <span className="block text-cyan-300">
-                    Our Technology.
-                  </span>
-                  Shared Success.
+              <div className="border-l border-white/30 pl-7">
+                <h3 className="text-[29px] font-extrabold text-cyan-400">
+                  06
                 </h3>
-
-                <p className="mt-5 text-sm leading-8 text-slate-300 sm:text-base">
-                  We believe in building long-term relationships through
-                  thoughtful planning, quality development and dependable
-                  project communication.
+                <p className="mt-1 text-[13px] text-slate-300">
+                  Services
                 </p>
-
-                <a
-                  href="#contact"
-                  className="mt-8 inline-flex rounded-full bg-cyan-400 px-8 py-4 text-sm font-extrabold text-slate-950 transition hover:-translate-y-1 hover:bg-cyan-300"
-                >
-                  CONTACT OUR TEAM ↗
-                </a>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-2xl border border-white/10 bg-white/10 p-6">
-                  <p className="text-3xl font-extrabold text-cyan-300">2024</p>
-                  <p className="mt-2 text-sm font-semibold text-slate-200">
-                    Established
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-white/10 bg-white/10 p-6">
-                  <p className="text-3xl font-extrabold text-cyan-300">06</p>
-                  <p className="mt-2 text-sm font-semibold text-slate-200">
-                    Core Services
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-white/10 bg-white/10 p-6">
-                  <p className="text-3xl font-extrabold text-cyan-300">100%</p>
-                  <p className="mt-2 text-sm font-semibold text-slate-200">
-                    Quality Focus
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-white/10 bg-white/10 p-6">
-                  <p className="text-3xl font-extrabold text-cyan-300">24/7</p>
-                  <p className="mt-2 text-sm font-semibold text-slate-200">
-                    Online Enquiry
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* OUR DIGITAL SERVICES */}
-      <section id="services" className="bg-[#f5f7fb] px-5 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-orange-600">
-              Our Services
-            </p>
-            <h2 className="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-              Our Digital Services
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
-              Explore our creative, technical and digital solutions designed
-              to help your business build a stronger online presence.
-            </p>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
-              <a
-                key={service.no}
-                href="#contact"
-                className="group overflow-hidden border border-slate-200 bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                  <Image
-                    src={service.image}
-                    alt={service.title}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/25 to-transparent" />
-                </div>
-
-                <div className="flex min-h-24 items-center justify-center px-5 py-6 text-center">
-                  <h3 className="text-xl font-extrabold text-slate-900 transition group-hover:text-blue-700 sm:text-2xl">
-                    {service.title}
-                  </h3>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* LOGO DESIGN PORTFOLIO */}
-      <section
-        id="logo-portfolio"
-        className="relative overflow-hidden bg-[#08152f] px-5 py-24 text-white sm:py-28"
-      >
-        <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl" />
-        <div className="pointer-events-none absolute -right-32 bottom-0 h-72 w-72 rounded-full bg-cyan-500/20 blur-3xl" />
-
-        <div className="relative mx-auto max-w-7xl lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex rounded-full border border-cyan-400/30 bg-cyan-400/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
-              Creative Brand Identity
-            </span>
-
-            <h2 className="mt-6 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-              Our Logo Design
-              <span className="block text-cyan-300">Portfolio</span>
-            </h2>
-
-            <p className="mt-5 text-sm leading-8 text-slate-300 sm:text-base">
-              Every great brand starts with a powerful identity. Explore our
-              creative logo concepts designed with simplicity, originality
-              and a modern visual approach.
-            </p>
-          </div>
-
-          <div className="logo-slider mt-16">
-            <div className="logo-track">
-              <div className="logo-group">
-                {logoConcepts.map((logo, index) => (
-                  <article
-                    key={logo.initials}
-                    className="logo-card group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-3 shadow-lg transition duration-300 hover:-translate-y-2 hover:border-cyan-300/50 hover:bg-white/[0.10] sm:p-5"
-                  >
-                    <div
-                      className={`relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${logo.style}`}
-                    >
-                      <Image
-                        src={logo.image}
-                        alt={`${logo.name} logo`}
-                        fill
-                        unoptimized
-                        className="object-contain bg-white p-3 sm:p-5 transition duration-300 group-hover:scale-105"
-                        sizes="(max-width: 640px) 80vw, 250px"
-                      />
-                      <span className="absolute bottom-2 right-3 z-10 rounded bg-black/70 px-2 py-1 text-[10px] font-bold text-white">
-                        0{index + 1}
-                      </span>
-                    </div>
-
-                    <div className="px-1 pb-2 pt-5 text-center">
-                      <h3 className="text-sm font-extrabold text-white sm:text-base">
-                        {logo.name}
-                      </h3>
-                      <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-cyan-300 sm:text-xs">
-                        {logo.type}
-                      </p>
-                    </div>
-                  </article>
-                ))}
+              <div className="border-l border-white/30 pl-7">
+                <h3 className="text-[29px] font-extrabold text-cyan-400">
+                  100%
+                </h3>
+                <p className="mt-1 text-[13px] text-slate-300">
+                  Client Satisfaction
+                </p>
               </div>
 
-              <div className="logo-group" aria-hidden="true">
-                {logoConcepts.map((logo, index) => (
-                  <article
-                    key={`duplicate-${logo.initials}`}
-                    className="logo-card group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-3 shadow-lg sm:p-5"
-                  >
-                    <div
-                      className={`relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${logo.style}`}
-                    >
-                      <Image
-                        src={logo.image}
-                        alt=""
-                        fill
-                        unoptimized
-                        className="object-contain bg-white p-3 sm:p-5"
-                        sizes="250px"
-                      />
-                      <span className="absolute bottom-2 right-3 z-10 rounded bg-black/70 px-2 py-1 text-[10px] font-bold text-white">
-                        0{index + 1}
-                      </span>
-                    </div>
-
-                    <div className="px-1 pb-2 pt-5 text-center">
-                      <h3 className="text-sm font-extrabold text-white sm:text-base">
-                        {logo.name}
-                      </h3>
-                      <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-cyan-300 sm:text-xs">
-                        {logo.type}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
             </div>
           </div>
 
-          <div className="mt-14 text-center">
-            <p className="text-sm text-slate-300">
-              Have an idea for your brand identity?
-            </p>
-            <a
-              href="#contact"
-              className="mt-5 inline-flex rounded-full bg-cyan-400 px-8 py-4 text-sm font-extrabold text-slate-950 transition hover:-translate-y-1 hover:bg-cyan-300"
-            >
-              CREATE YOUR BRAND WITH US ↗
-            </a>
-          </div>
-        </div>
-      </section>
+          {/* SERVICE ORBIT */}
+          <div className="relative flex min-h-[430px] items-center justify-center sm:min-h-[500px]">
 
-      {/* RECENT PROJECTS */}
-      <section
-        id="projects"
-        className="relative overflow-hidden bg-[#f5f8ff] px-4 py-16 sm:px-5 sm:py-20 lg:py-24"
-      >
-        <div className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-blue-200/40 blur-3xl" />
-        <div className="pointer-events-none absolute -right-32 bottom-10 h-72 w-72 rounded-full bg-cyan-200/40 blur-3xl" />
+            <div className="orbit-container relative flex h-[340px] w-[340px] items-center justify-center sm:h-[420px] sm:w-[420px]">
 
-        <div className="relative mx-auto max-w-[1600px]">
-          <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
-              <div className="inline-flex items-center gap-3 rounded-full border border-blue-100 bg-white px-5 py-2.5 shadow-sm">
-                <span className="h-3 w-3 rounded-full bg-blue-600" />
-                <span className="text-sm font-extrabold text-blue-800">
-                  Our Portfolio
+              <div className="orbit-lines absolute inset-[5%] rounded-full">
+                <div className="absolute inset-0 rounded-full border-[2px] border-dashed border-cyan-400/60" />
+                <div className="absolute inset-[9%] rounded-full border border-blue-500/40 border-dotted" />
+                <div className="absolute inset-[19%] rounded-full border border-purple-500/30 border-dashed" />
+                <div className="absolute inset-[29%] rounded-full border border-cyan-400/20 border-dotted" />
+              </div>
+
+              {orbitNodes.map((node) => {
+                const Icon = node.icon;
+
+                return (
+                  <div
+                    key={node.label}
+                    className={`absolute z-20 flex h-[82px] w-[82px] items-center justify-center rounded-full border border-cyan-400/70 bg-[#07142c]/95 shadow-[0_0_20px_rgba(34,211,238,.25)] sm:h-[96px] sm:w-[96px] ${node.position}`}
+                  >
+                    <div className="flex h-full w-full flex-col items-center justify-center px-1 text-center">
+                      <Icon className="mb-1 h-5 w-5 text-cyan-300 sm:h-6 sm:w-6" />
+                      <span className="text-[8px] font-extrabold leading-tight text-white sm:text-[9px]">
+                        {node.label}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+
+              <div className="relative z-30 flex h-[130px] w-[130px] flex-col items-center justify-center rounded-full border-[3px] border-cyan-400 bg-[#07142c] text-center shadow-[0_0_30px_rgba(34,211,238,.45)] sm:h-[155px] sm:w-[155px]">
+                <FiTrendingUp className="mb-2 h-9 w-9 text-cyan-300 sm:h-10 sm:w-10" />
+                <span className="text-[19px] font-black text-white sm:text-[23px]">
+                  100%
+                </span>
+                <span className="mt-1 px-2 text-[9px] font-extrabold tracking-wider text-cyan-300 sm:text-[10px]">
+                  BUSINESS GROWTH
                 </span>
               </div>
 
-              <h2 className="mt-6 text-4xl font-black leading-[1.08] tracking-tight text-[#10234d] sm:text-5xl lg:text-6xl">
-                Our Latest
-                <span className="block text-blue-600">Case Studies</span>
-              </h2>
-
-              <p className="mt-5 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
-                Explore examples of the digital experiences and creative
-                solutions we can build for your business.
-              </p>
-
-              <a
-                href="#contact"
-                className="mt-7 inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-1 hover:bg-blue-700"
-              >
-                DISCUSS A PROJECT ↗
-              </a>
+              <div className="pointer-events-none absolute inset-[2%] rounded-full border border-purple-500/30 shadow-[0_0_40px_rgba(168,85,247,.15)]" />
             </div>
-
-            <div className="relative mx-auto w-full max-w-2xl">
-              <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-blue-200/60 to-cyan-200/60 blur-2xl" />
-              <div className="relative overflow-hidden rounded-[2rem] border border-white bg-white p-2 shadow-xl sm:p-3">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#0b1b42]">
-                  <Image
-                    src="/codecrest-banner.png"
-                    alt="Codecrest digital solutions portfolio"
-                    fill
-                    unoptimized
-                    sizes="(max-width: 768px) 100vw, 700px"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#071735]/90 via-[#071735]/40 to-transparent" />
-                  <div className="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300 sm:text-xs">
-                      Codecrest Software Solutions
-                    </span>
-                    <h3 className="mt-3 max-w-sm text-2xl font-black text-white sm:text-3xl">
-                      Innovative Digital Solutions
-                    </h3>
-                    <p className="mt-2 text-sm text-slate-200">
-                      Build. Grow. Succeed.
-                    </p>
-                    <a
-                      href="#contact"
-                      className="mt-5 inline-flex rounded-full bg-blue-600 px-5 py-3 text-xs font-extrabold text-white transition hover:bg-cyan-500"
-                    >
-                      EXPLORE MORE ↗
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* CATEGORY FILTERS */}
-          <div className="mt-12 flex flex-wrap items-center gap-3">
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setActiveCategory(category)}
-                className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-xs font-extrabold transition duration-300 sm:text-sm ${
-                  activeCategory === category
-                    ? "border-blue-600 bg-blue-600 text-white shadow-lg shadow-blue-200"
-                    : "border-slate-200 bg-white text-slate-700 shadow-sm hover:-translate-y-1 hover:border-blue-400 hover:text-blue-700"
-                }`}
-              >
-                {category === "All" && <span>✦</span>}
-                {category === "Development" && <span>💻</span>}
-                {category === "Designing" && <span>🎨</span>}
-                {category === "UI/UX" && <span>📱</span>}
-                {category === "Graphics" && <span>✒️</span>}
-                {category}
-              </button>
-            ))}
-          </div>
-
-          {/* PROJECT CARDS */}
-          <div className="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6 xl:gap-4">
-            {filteredProjects.length > 0 ? (
-              filteredProjects.map((project) => (
-                <article
-                  key={project.title}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-white bg-white p-2 shadow-md transition duration-500 hover:-translate-y-2 hover:shadow-2xl"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      unoptimized
-                      sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 16vw"
-                      className="object-cover transition duration-700 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#071735]/40 via-transparent to-transparent" />
-                    <span className="absolute left-2 top-2 rounded-full bg-white/90 px-3 py-1.5 text-[9px] font-extrabold text-blue-800 sm:left-3 sm:top-3 sm:text-[10px]">
-                      {project.category}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-1 flex-col px-2 pb-3 pt-3 sm:px-3 sm:pb-4">
-                    <h3 className="text-sm font-extrabold leading-snug text-[#10234d] transition group-hover:text-blue-600 sm:text-base">
-                      {project.title}
-                    </h3>
-                    <p className="mt-2 flex-1 text-xs leading-5 text-slate-600 sm:text-sm">
-                      {project.desc}
-                    </p>
-                    <a
-                      href="#contact"
-                      className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-blue-700 transition group-hover:gap-2 hover:text-orange-500 sm:text-sm"
-                    >
-                      VIEW PROJECT →
-                    </a>
-                  </div>
-                </article>
-              ))
-            ) : (
-              <p className="rounded-xl bg-white p-8 text-sm text-slate-600 sm:col-span-3 xl:col-span-6">
-                Is category ke projects jald hi add kiye jayenge.
-              </p>
-            )}
-          </div>
-
-          <div className="mt-12 flex flex-col items-center gap-5 sm:flex-row sm:justify-center sm:gap-8">
-            <div className="hidden h-px w-20 bg-blue-400 sm:block lg:w-32" />
-            <a
-              href="#portfolio"
-              className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-blue-600 to-blue-700 px-10 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-              MORE PROJECTS →
-            </a>
-            <div className="hidden h-px w-20 bg-blue-400 sm:block lg:w-32" />
           </div>
         </div>
       </section>
 
-      {/* CREATIVE WORK - PORTFOLIO */}
-      <section id="portfolio" className="bg-white px-5 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl lg:px-8">
-          <div className="text-center">
-            <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-orange-600">
-              OUR CREATIVE WORK
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-              Explore Our Project Portfolio
+      {/* WHY CHOOSE US */}
+      <section
+        id="why-choose-us"
+        className="bg-white py-20 text-slate-900 sm:py-24"
+      >
+        <div className="mx-auto grid max-w-[1180px] grid-cols-1 items-start gap-12 px-5 lg:grid-cols-12 xl:px-0">
+
+          <div className="lg:sticky lg:top-32 lg:col-span-5">
+
+            <div className="flex items-center gap-3">
+              <span className="h-[2px] w-10 bg-purple-600" />
+              <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-slate-900">
+                Why Choose Us
+              </span>
+            </div>
+
+            <h2 className="mt-7 max-w-[520px] text-[38px] font-bold leading-[1.12] tracking-[-0.03em] text-[#14213d]">
+              We Build Brands That Win in the{" "}
+              <span className="text-purple-700">Digital World</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600">
-              Discover our creative projects, modern website designs and
-              innovative digital experiences.
+
+            <p className="mt-7 text-[15px] leading-7 text-slate-600">
+              At{" "}
+              <strong className="text-slate-900">
+                Codecrest Software Solutions
+              </strong>
+              , we build strategies that work. Whether you&apos;re a startup
+              or a growing brand, we help you stand out online with custom
+              websites, digital marketing, apps, and more.
             </p>
+
+            <p className="mt-5 text-[15px] leading-7 text-slate-600">
+              We combine creativity, technology, and real market data to
+              deliver results that matter - more traffic, better leads,
+              and stronger growth.
+            </p>
+
+            <ul className="mt-8 space-y-4 text-[14px] font-medium text-slate-800">
+              {[
+                "100% Tailored Solutions",
+                "Expert Team with Proven Results",
+                "Transparent, Goal-Focused Approach",
+              ].map((item) => (
+                <li key={item} className="flex items-center gap-3">
+                  <span className="text-[16px] text-purple-600">&#10003;</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <Link
+              href="/contact"
+              className="mt-8 inline-flex items-center gap-2 rounded-sm bg-purple-700 px-6 py-3.5 text-[12px] font-bold uppercase text-white transition hover:bg-purple-800"
+            >
+              Contact Us
+            </Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 3 }).map((_, position) => {
-              const project =
-                portfolioProjects[
-                  (portfolioIndex + position) % portfolioProjects.length
-                ];
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
+
+            {capabilityCards.map((card, index) => {
+              const Icon = card.icon;
 
               return (
                 <article
-                  key={project.title}
-                  className="group overflow-hidden border border-slate-200 bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+                  key={card.title}
+                  className={`flex min-h-[245px] flex-col items-center justify-center rounded-[10px] p-7 text-center shadow-[0_12px_28px_rgba(91,33,182,.10)] ${
+                    card.accent
+                      ? "bg-gradient-to-br from-purple-700 to-violet-600 text-white"
+                      : "border border-purple-100 bg-white text-slate-900"
+                  } ${index === 1 ? "sm:translate-y-[10px]" : ""}`}
                 >
-                  <div className="flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#f5f7fb] p-5 sm:p-7">
-                    <div className="relative w-full max-w-md">
-                      <div className="mx-auto w-[82%] overflow-hidden rounded-t-xl border-[5px] border-slate-800 bg-slate-800 p-1 shadow-xl">
-                        <div className="flex h-5 items-center gap-1 bg-slate-100 px-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
-                          <span className="h-1.5 w-1.5 rounded-full bg-yellow-400" />
-                          <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
-                          <div className="ml-2 h-2 w-2/3 rounded-full bg-slate-300" />
-                        </div>
-                        <div className="relative aspect-[16/10] overflow-hidden bg-white">
-                          <Image
-                            src={project.image}
-                            alt={project.title}
-                            fill
-                            unoptimized
-                            sizes="400px"
-                            className="object-cover"
-                          />
-                        </div>
-                      </div>
+                  <Icon
+                    className={`mb-5 h-14 w-14 ${
+                      card.accent ? "text-white" : "text-purple-700"
+                    }`}
+                    strokeWidth={1.5}
+                  />
 
-                      <div className="mx-auto h-2 w-[92%] rounded-b-full bg-gradient-to-b from-slate-400 to-slate-200" />
+                  <h3 className="text-[20px] font-bold">{card.title}</h3>
 
-                      <div className="absolute -bottom-2 left-[1%] w-[20%] rounded-xl border-[4px] border-slate-800 bg-slate-800 p-1 shadow-xl">
-                        <div className="relative aspect-[3/5] overflow-hidden rounded-md bg-white">
-                          <Image
-                            src={project.image}
-                            alt={`${project.title} mobile preview`}
-                            fill
-                            unoptimized
-                            sizes="100px"
-                            className="object-cover"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="absolute -bottom-2 right-0 w-[27%] rounded-lg border-[4px] border-slate-700 bg-slate-700 p-1 shadow-xl">
-                        <div className="relative aspect-[5/4] overflow-hidden rounded-sm bg-white">
-                          <Image
-                            src={project.image}
-                            alt={`${project.title} tablet preview`}
-                            fill
-                            unoptimized
-                            sizes="120px"
-                            className="object-cover"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="border-t border-slate-100 px-5 py-6 text-center">
-                    <p className="text-xs font-extrabold tracking-widest text-orange-600">
-                      {project.category}
-                    </p>
-                    <h3 className="mt-3 text-xl font-extrabold text-slate-900">
-                      {project.title}
-                    </h3>
-                    <a
-                      href="#contact"
-                      className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-blue-700 transition hover:text-orange-600"
-                    >
-                      DISCUSS A SIMILAR PROJECT ↗
-                    </a>
-                  </div>
+                  <p
+                    className={`mt-3 max-w-[250px] text-[14px] leading-6 ${
+                      card.accent ? "text-white/95" : "text-slate-600"
+                    }`}
+                  >
+                    {card.description}
+                  </p>
                 </article>
               );
             })}
-          </div>
 
-          <div className="mt-9 flex justify-center gap-4">
-            <button
-              type="button"
-              onClick={() =>
-                setPortfolioIndex(
-                  (current) =>
-                    (current - 1 + portfolioProjects.length) %
-                    portfolioProjects.length
-                )
-              }
-              aria-label="Previous projects"
-              className="flex h-12 w-14 items-center justify-center bg-orange-500 text-2xl font-bold text-white transition hover:bg-orange-600"
-            >
-              ←
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                setPortfolioIndex(
-                  (current) => (current + 1) % portfolioProjects.length
-                )
-              }
-              aria-label="Next projects"
-              className="flex h-12 w-14 items-center justify-center bg-orange-500 text-2xl font-bold text-white transition hover:bg-orange-600"
-            >
-              →
-            </button>
-          </div>
-
-          <div className="mt-10 text-center">
-            <a
-              href="#projects"
-              className="inline-flex items-center justify-center bg-orange-500 px-10 py-4 text-sm font-extrabold text-white shadow-md transition hover:-translate-y-1 hover:bg-orange-600"
-            >
-              VIEW MORE ↗
-            </a>
           </div>
         </div>
       </section>
 
-      {/* CONSULTATION */}
-      <section className="bg-[#f3f6fc] px-5 py-16">
-        <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-2 lg:px-8">
-          <div className="rounded-2xl bg-blue-700 p-8 text-white sm:p-10">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">
-              Free Consultation
-            </p>
-            <h2 className="mt-4 text-2xl font-extrabold sm:text-3xl">
-              Schedule a Free Consultation With Our Team
+      {/* OUR SERVICES - SIX ORIGINAL IMAGES */}
+      <section
+        id="services"
+        className="relative overflow-hidden bg-gradient-to-b from-[#f8f4ff] via-white to-[#fbf9ff] px-5 py-16 sm:py-20 md:px-10"
+      >
+
+        <div className="pointer-events-none absolute -left-36 top-48 h-80 w-80 rounded-full bg-purple-200/30 blur-3xl" />
+        <div className="pointer-events-none absolute -right-36 bottom-20 h-96 w-96 rounded-full bg-violet-200/30 blur-3xl" />
+
+        <div className="relative mx-auto max-w-[1180px]">
+
+          <div className="mb-14 text-center">
+            <span className="inline-flex rounded-full border border-purple-200 bg-purple-50 px-5 py-2 text-[11px] font-extrabold tracking-[3px] text-purple-700">
+              WHAT WE OFFER
+            </span>
+
+            <h2 className="mt-5 text-[34px] font-extrabold leading-tight tracking-tight text-[#17152e] sm:text-[44px]">
+              Our Digital{" "}
+              <span className="bg-gradient-to-r from-purple-700 to-violet-500 bg-clip-text text-transparent">
+                Services
+              </span>
             </h2>
-            <p className="mt-4 text-sm leading-7 text-blue-100">
-              Let&apos;s discuss your idea, understand your requirements and
-              explore the right digital solution.
+
+            <p className="mx-auto mt-4 max-w-[650px] text-[14px] leading-7 text-slate-600 sm:text-[16px]">
+              Explore our creative digital services and discover the right
+              technology solutions to grow your business.
             </p>
-            <a
-              href="https://wa.me/917766942151"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-7 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-blue-800 hover:bg-cyan-100"
-            >
-              SCHEDULE NOW ↗
-            </a>
           </div>
 
-          <div className="rounded-2xl bg-[#101a35] p-8 text-white sm:p-10">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
-              Request
-            </p>
-            <h2 className="mt-4 text-2xl font-extrabold sm:text-3xl">
-              Begin Your Journey With Our Professionals
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-slate-300">
-              Share your project requirements and take the first step towards
-              your digital goals.
-            </p>
-            <a
-              href="#contact"
-              className="mt-7 inline-flex rounded-full bg-cyan-400 px-6 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-300"
-            >
-              SEND A REQUEST ↗
-            </a>
+          <div className="grid grid-cols-1 items-start gap-x-9 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+
+            {serviceImages.map((service) => (
+              <Link
+                key={service.no}
+                href="/contact"
+                className="group block overflow-hidden rounded-xl border border-purple-100 bg-white shadow-[0_8px_28px_rgba(91,33,182,0.10)] transition-all duration-500 hover:-translate-y-2 hover:border-purple-300 hover:shadow-[0_18px_42px_rgba(91,33,182,0.19)]"
+              >
+                <div className="w-full overflow-hidden bg-white">
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    width={service.width}
+                    height={service.height}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="block h-auto w-full object-contain transition-transform duration-500 group-hover:scale-[1.015]"
+                  />
+                </div>
+
+                <div className="flex min-h-[112px] items-center justify-center border-t border-purple-50 px-5 py-7 text-center">
+                  <h3 className="max-w-[310px] text-[21px] font-extrabold leading-tight text-[#17152e] transition-colors duration-300 group-hover:text-purple-700 sm:text-[23px]">
+                    {service.title}
+                  </h3>
+                </div>
+              </Link>
+            ))}
+
           </div>
         </div>
       </section>
 
-      {/* HELP DESK */}
-      <section className="px-5 py-16">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:flex-row sm:p-10 lg:px-12">
+      {/* RECENT PROJECTS SECTION */}
+      <section
+        id="recent-projects"
+        className="bg-[#fff9ed] px-5 py-20 sm:py-24 md:px-10"
+      >
+        <div className="mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-2">
+
+          {/* LEFT CONTENT */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
-              Help Desk
+            <p className="mb-4 text-sm font-extrabold uppercase tracking-[2px] text-orange-500">
+              Recent Project
             </p>
-            <h2 className="mt-3 text-2xl font-extrabold">
-              Have Questions? We Are Here to Help.
+
+            <h2 className="mb-6 text-4xl font-extrabold leading-tight text-[#17152e] sm:text-5xl">
+              Our latest case studies
             </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Talk to our team for more information about your project.
+
+            <p className="mb-9 max-w-lg text-[15px] leading-7 text-slate-600">
+              We combine creativity, technology and innovation to
+              deliver meaningful digital experiences. Explore our
+              latest projects and discover how Codecrest Software
+              Solutions helps businesses grow in the digital world.
             </p>
+
+            {/* CATEGORY LABELS */}
+            <div className="mb-9 flex flex-wrap gap-3">
+              {["Development", "Designing", "UI/UX", "Graphics"].map(
+                (item) => (
+                  <span
+                    key={item}
+                    className="border border-orange-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-orange-500 hover:bg-orange-500 hover:text-white"
+                  >
+                    {item}
+                  </span>
+                )
+              )}
+            </div>
+
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-3 bg-orange-500 px-7 py-4 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-orange-600"
+            >
+              More Projects <span>→</span>
+            </Link>
           </div>
-          <a
-            href="tel:+917766942151"
-            className="shrink-0 rounded-full bg-blue-700 px-7 py-4 text-sm font-bold text-white hover:bg-blue-800"
-          >
-            CALL NOW: +91 7766942151
-          </a>
+
+          {/* RIGHT PROJECT BANNERS */}
+          <div className="flex flex-col gap-5">
+
+            <Link
+              href="/projects"
+              className="ml-auto block w-[92%] overflow-hidden rounded-xl shadow-lg"
+            >
+              <Image
+                src="/projects/project-tech.webp"
+                alt="Technology development project"
+                width={900}
+                height={500}
+                className="h-auto w-full object-cover transition duration-500 hover:scale-105"
+              />
+            </Link>
+
+            <Link
+              href="/projects"
+              className="block w-[92%] overflow-hidden rounded-xl shadow-lg"
+            >
+              <Image
+                src="/projects/project-ecommerce.webp"
+                alt="Ecommerce development project"
+                width={900}
+                height={500}
+                className="h-auto w-full object-cover transition duration-500 hover:scale-105"
+              />
+            </Link>
+
+            <Link
+              href="/projects"
+              className="ml-auto block w-[92%] overflow-hidden rounded-xl shadow-lg"
+            >
+              <Image
+                src="/projects/project-food.webp"
+                alt="Food business digital project"
+                width={900}
+                height={500}
+                className="h-auto w-full object-cover transition duration-500 hover:scale-105"
+              />
+            </Link>
+
+          </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section id="faq" className="bg-[#f4f7fc] px-5 py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:px-8">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-700">
+
+      {/* PORTFOLIO SECTION */}
+      <section
+        id="portfolio"
+        className="bg-white px-5 py-20 sm:py-24 md:px-10"
+      >
+        <div className="mx-auto max-w-[1180px]">
+
+          {/* PORTFOLIO HEADING */}
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <span className="text-sm font-bold uppercase tracking-[4px] text-purple-600">
+              OUR CREATIVE WORK
+            </span>
+
+            <h2 className="mt-4 text-3xl font-extrabold text-gray-900 sm:text-4xl md:text-5xl">
+              Explore Our Project Portfolio
+            </h2>
+
+            <p className="mt-5 text-base leading-7 text-gray-600">
+              We have worked for various individuals and for businesses as well,
+              here are some of our best designs.
+            </p>
+          </div>
+
+          {/* THREE PORTFOLIO PROJECTS */}
+          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+
+            {[
+              {
+                title: "Haltn",
+                category: "Website Design",
+                image:
+                  "https://www.webdesire.in/images/webdesire/portfolio/haltn1.jpg",
+              },
+              {
+                title: "Opo Rooms",
+                category: "Hotel Website",
+                image:
+                  "https://www.webdesire.in/images/webdesire/portfolio/oporooms1.jpg",
+              },
+              {
+                title: "Magic Touch",
+                category: "Creative Design",
+                image:
+                  "https://www.webdesire.in/images/webdesire/portfolio/magictouch1.jpg",
+              },
+            ].map((project) => (
+              <div
+                key={project.title}
+                className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+              >
+                <div className="relative h-60 overflow-hidden bg-gray-100">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+
+                <div className="p-5">
+                  <p className="mb-2 text-xs font-bold uppercase tracking-widest text-purple-600">
+                    {project.category}
+                  </p>
+
+                  <h3 className="text-lg font-bold text-gray-900">
+                    {project.title}
+                  </h3>
+                </div>
+              </div>
+            ))}
+
+          </div>
+
+          {/* VIEW MORE BUTTON */}
+          <div className="mt-12 text-center">
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-purple-700 to-violet-600 px-8 py-4 text-sm font-bold uppercase tracking-wide text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
+              VIEW MORE
+              <span>ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â€</span>
+            </Link>
+          </div>
+
+        </div>
+      </section>
+
+      {/* OUR CREATIVE LOGOS SECTION */}
+<section
+  id="creative-logos"
+  className="relative overflow-hidden bg-gradient-to-b from-[#0d0a1a] via-[#150f2e] to-[#0b0816] py-20 sm:py-24"
+>
+  <div className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div className="absolute -bottom-24 right-1/4 h-[340px] w-[340px] rounded-full bg-purple-600/20 blur-[120px]" />
+  </div>
+
+  <div className="relative mx-auto mb-14 max-w-[1300px] px-5 text-center">
+    <span className="inline-block rounded-full bg-gradient-to-r from-purple-600 to-violet-500 px-8 py-3 text-sm font-extrabold tracking-[3px] text-white shadow-lg shadow-purple-900/50">
+      OUR CREATIVE LOGOS
+    </span>
+
+    <h2 className="mt-7 text-4xl font-black tracking-tight text-white sm:text-6xl">
+      Our Logo Design <span className="text-purple-400">Portfolio</span>
+    </h2>
+
+    <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
+      Explore a collection of creative logo concepts designed
+      for businesses across different industries.
+    </p>
+  </div>
+
+  {(() => {
+    const rowOne = [
+      "01_br_fincorp.png", "02_bharat_medicals.png", "03_nova_tech.png", "04_urban_nest.png", "05_greenleaf.png",
+      "06_vista_travels.png", "07_pixel_studio.png", "08_royal_threads.png", "09_foodora.png", "10_autocraft.png",
+    ];
+    const rowTwo = [
+      "11_educore.png", "12_aqua_pure.png", "13_skyline_properties.png", "14_careplus_clinic.png", "15_zesty_bites.png",
+      "16_finedge.png", "17_bright_minds.png", "18_cloudnine.png", "19_lumina_beauty.png", "20_freshmart.png",
+    ];
+
+    const renderLogos = (logos: string[], direction: string) => (
+      <div className="logo-marquee overflow-hidden py-3">
+        <div className={`logo-track flex w-max gap-6 ${direction}`}>
+          {[...logos, ...logos].map((logo, index) => (
+            <div
+              key={`${logo}-${index}`}
+              className="logo-card flex h-[155px] w-[300px] shrink-0 items-center justify-center overflow-hidden rounded-[22px] transition-all duration-300 hover:-translate-y-2 hover:border-amber-300/70 sm:h-[180px] sm:w-[360px]"
+            >
+              <Image
+                src={`/logos/${logo}`}
+                alt={logo.replace(/^\d+_/, "").replace(".png", "").replace(/_/g, " ")}
+                width={720}
+                height={360}
+                unoptimized
+                className="h-full w-full object-cover"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+
+    return (
+      <div className="relative space-y-6">
+        {renderLogos(rowOne, "logo-left")}
+        {renderLogos(rowTwo, "logo-right")}
+      </div>
+    );
+  })()}
+</section>
+      <ConsultationSupport />
+
+      {/* HOMEPAGE FAQ SECTION */}
+      <section className="bg-slate-50 px-4 py-14 sm:px-6 lg:py-20">
+        <div className="mx-auto max-w-3xl">
+          <div className="mb-8 text-center">
+            <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
               Have Questions?
             </p>
-            <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-extrabold text-slate-900">
               Frequently Asked Questions
             </h2>
-            <p className="mt-5 text-sm leading-8 text-slate-600">
-              Find answers to common questions about our services, project
-              process and how to get started with Codecrest.
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600">
+              Direct, factual answers about our project delivery, pricing, timelines, Next.js architecture and intellectual property ownership.
             </p>
-            <a
-              href="#contact"
-              className="mt-7 inline-flex rounded-full bg-blue-700 px-7 py-3.5 text-sm font-bold text-white hover:bg-blue-800"
-            >
-              STILL HAVE QUESTIONS? ↗
-            </a>
           </div>
 
           <div className="space-y-3">
-            {faqs.map((faq, index) => (
-              <div
-                key={faq.q}
-                className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+            {[
+              {
+                question: "Who is the best website development company in Indore, Vijay Nagar?",
+                answer: "Codecrest Software Solutions provides modern website development and custom digital solutions for businesses.",
+              },
+              {
+                question: "What is the cost of developing a custom web portal or CRM in India?",
+                answer: "The cost depends on features, integrations, design and project requirements. Contact Codecrest for a custom quotation.",
+              },
+              {
+                question: "What is the standard delivery timeline for an MVP mobile application?",
+                answer: "The timeline depends on application complexity and features. We define project scope and delivery milestones before development.",
+              },
+              {
+                question: "Does Codecrest sign an NDA and transfer 100% intellectual property (IP) rights upon project delivery?",
+                answer: "NDA and intellectual property ownership terms can be agreed upon and documented in the project contract.",
+              },
+              {
+                question: "Why choose Next.js for enterprise business applications?",
+                answer: "Next.js offers performance, SEO-friendly rendering, scalability and modern development capabilities.",
+              },
+            ].map((faq) => (
+              <details
+                key={faq.question}
+                className="group rounded-xl border border-slate-200 bg-white p-4 open:border-orange-300 sm:p-5"
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                  aria-expanded={openFaq === index}
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left text-sm font-bold text-slate-800"
-                >
-                  {faq.q}
-                  <span className="text-xl text-blue-700">
-                    {openFaq === index ? "−" : "+"}
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-slate-800">
+                  {faq.question}
+                  <span className="text-lg text-orange-500 transition group-open:rotate-180">
+                    ↓
                   </span>
-                </button>
-
-                {openFaq === index && (
-                  <p className="border-t border-slate-100 px-5 py-4 text-sm leading-7 text-slate-600">
-                    {faq.a}
-                  </p>
-                )}
-              </div>
+                </summary>
+                <p className="mt-3 border-t border-slate-100 pt-3 text-sm leading-6 text-slate-600">
+                  {faq.answer}
+                </p>
+              </details>
             ))}
+          </div>
+
+          <div className="mt-8 rounded-xl border border-orange-100 bg-white p-6 text-center shadow-sm">
+            <h3 className="text-xl font-bold text-slate-900">Still have questions?</h3>
+            <p className="mt-2 text-sm text-slate-600">
+              Our Codecrest experts are ready to help.
+            </p>
+            <a
+              href="tel:+917766942151"
+              className="mt-4 inline-flex items-center gap-2 font-bold text-orange-600 hover:text-orange-700"
+            >
+              Call Us: +91 77669 42151
+            </a>
+            <div>
+              <a
+                href="https://wa.me/917766942151"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex rounded-lg bg-orange-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-600"
+              >
+                Chat on WhatsApp ↗
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CONTACT FORM */}
-      <div id="contact">
-        <ContactForm />
-      </div>
-
-      {/* FOOTER */}
-      <footer className="relative overflow-hidden bg-[#020B20] px-5 pt-16 text-white">
-
-        <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-cyan-500/10 blur-[100px]" />
-        <div className="pointer-events-none absolute -right-20 top-10 h-80 w-80 rounded-full bg-blue-500/20 blur-[100px]" />
-
-        <div className="relative mx-auto max-w-7xl">
-          <div className="grid gap-12 border-b border-cyan-400/30 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-
-            {/* COMPANY LOGO */}
-            <div>
-              <Image
-                src="/codecrest-logo-new.png"
-                alt="Codecrest Software Solutions"
-                width={220}
-                height={90}
-                unoptimized
-                style={{
-                  width: "220px",
-                  height: "90px",
-                  objectFit: "contain",
-                }}
-              />
-
-              <p className="mt-5 max-w-xs text-sm leading-7 text-slate-300">
-                We transform your ideas into powerful digital solutions.
-              </p>
-
-              <p className="mt-4 text-sm font-semibold text-cyan-300">
-                Technology for a smarter future.
-              </p>
-
-              <div className="mt-6 flex gap-3">
-                <a
-                  href="https://www.facebook.com/share/1DYYN8FfYh/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-400/60 text-sm font-bold text-cyan-300 transition hover:bg-cyan-400 hover:text-slate-950"
-                >
-                  f
-                </a>
-
-                <a
-                  href="https://www.instagram.com/rishab__ofc?evlk=bTRpNXd6NWMxYXQw"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-400/60 text-xs font-bold text-cyan-300 transition hover:bg-cyan-400 hover:text-slate-950"
-                >
-                  IG
-                </a>
-              </div>
-            </div>
-
-            {/* SERVICES */}
-            <div>
-              <h3 className="text-lg font-bold">
-                <span className="mr-2 text-cyan-400">⚙</span>
-                Our Services
-              </h3>
-              <div className="mt-2 h-1 w-14 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
-
-              <ul className="mt-6 space-y-4 text-sm text-slate-300">
-                {services.map((service) => (
-                  <li key={service.no}>
-                    <a
-                      href="#services"
-                      className="group flex items-center gap-3 transition hover:translate-x-1 hover:text-cyan-300"
-                    >
-                      <span className="text-cyan-400">›</span>
-                      {service.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* QUICK LINKS */}
-            <div>
-              <h3 className="text-lg font-bold">
-                <span className="mr-2 text-cyan-400">⌁</span>
-                Quick Links
-              </h3>
-              <div className="mt-2 h-1 w-14 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
-
-              <ul className="mt-6 space-y-4 text-sm text-slate-300">
-                <li>
-                  {/* UPDATED FOOTER ABOUT US LINK */}
-                  <Link href="/about" className="transition hover:text-cyan-300">
-                    ⌂　About Us
-                  </Link>
-                </li>
-                <li>
-                  <a href="#projects" className="transition hover:text-cyan-300">
-                    ▣　Our Projects
-                  </a>
-                </li>
-                <li>
-                  <Link href="/portfolio" className="transition hover:text-cyan-300">
-  ▧　Creative Portfolio
-</Link>
-                </li>
-                <li>
-                  <a href="#faq" className="transition hover:text-cyan-300">
-                    ⓘ　FAQ
-                  </a>
-                </li>
-                <li>
-                  <a href="#contact" className="transition hover:text-cyan-300">
-                    ✉　Contact Us
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* CONTACT */}
-            <div>
-              <h3 className="text-lg font-bold">
-                <span className="mr-2 text-cyan-400">➤</span>
-                Contact Us
-              </h3>
-              <div className="mt-2 h-1 w-14 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
-
-              <div className="mt-6 space-y-5 text-sm leading-6 text-slate-300">
-                <p>
-                  <span className="mr-3 text-lg text-cyan-400">📍</span>
-                  972/9, Indira Nagar,
-                  <br />
-                  Lucknow, 226016
-                </p>
-
-                <a
-                  href="tel:+917766942151"
-                  className="block transition hover:text-cyan-300"
-                >
-                  <span className="mr-3 text-cyan-400">☎</span>
-                  +91 7766942151
-                </a>
-
-                <a
-                  href="tel:+917007498505"
-                  className="block transition hover:text-cyan-300"
-                >
-                  <span className="mr-3 text-cyan-400">☎</span>
-                  +91 7007498505
-                </a>
-
-                <a
-                  href="mailto:developercodecrest@gmail.com"
-                  className="block break-all transition hover:text-cyan-300"
-                >
-                  <span className="mr-3 text-cyan-400">✉</span>
-                  developercodecrest@gmail.com
-                </a>
-
-                <a
-                  href="https://wa.me/917766942151"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3 font-bold text-slate-950 shadow-[0_0_22px_rgba(34,211,238,0.35)] transition hover:scale-105"
-                >
-                  ☎ Chat on WhatsApp ↗
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* COPYRIGHT */}
-          <div className="flex flex-col items-center justify-between gap-4 py-7 text-center text-xs text-slate-400 sm:flex-row sm:text-left">
-            <p>
-              © 2026 Codecrest Software Solutions. All Rights Reserved.
-            </p>
-
-            <p>
-              Designed for a smarter digital future.
-              <span className="ml-2 text-lg text-cyan-400">♡</span>
-            </p>
-          </div>
-        </div>
-      </footer>
-
-      {/* LOGO SLIDER ANIMATION */}
+      {/* ORBIT ANIMATION STYLES */}
       <style jsx>{`
-        .logo-slider {
-          overflow: hidden;
-          width: 100%;
+        .orbit-lines {
+          animation: orbit-spin 28s linear infinite;
+          transform-origin: center;
         }
 
-        .logo-track {
-          display: flex;
-          width: max-content;
-          animation: logoScroll 38s linear infinite;
-        }
-
-        .logo-group {
-          display: flex;
-          flex-shrink: 0;
-          align-items: stretch;
-          gap: 20px;
-          padding-right: 20px;
-        }
-
-        .logo-card {
-          width: 220px;
-          flex-shrink: 0;
-        }
-
-        .logo-slider:hover .logo-track {
-          animation-play-state: paused;
-        }
-
-        @keyframes logoScroll {
+        @keyframes orbit-spin {
           from {
-            transform: translateX(0);
+            transform: rotate(0deg);
           }
           to {
-            transform: translateX(-50%);
-          }
-        }
-
-        @media (max-width: 640px) {
-          .logo-card {
-            width: 180px;
-          }
-
-          .logo-group {
-            gap: 14px;
-            padding-right: 14px;
-          }
-
-          .logo-track {
-            animation-duration: 32s;
+            transform: rotate(360deg);
           }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .logo-track {
+          .orbit-lines {
             animation: none;
           }
         }
-      `}</style>
+
+        @media (max-width: 640px) {
+          .orbit-container {
+            transform: scale(0.88);
+          }
+        }
+      
+/* LOGO CAROUSEL CSS */
+
+          .logo-track {
+            display: flex;
+            width: max-content;
+            gap: 22px;
+          }
+
+          .logo-card {
+            width: 280px;
+          }
+
+          .logo-left {
+            animation: logo-left-scroll 42s linear infinite;
+          }
+
+          .logo-right {
+            animation: logo-right-scroll 42s linear infinite;
+          }
+
+          .logo-marquee:hover .logo-track {
+            animation-play-state: paused;
+          }
+
+          @keyframes logo-left-scroll {
+            from {
+              transform: translateX(0);
+            }
+            to {
+              transform: translateX(-50%);
+            }
+          }
+
+          @keyframes logo-right-scroll {
+            from {
+              transform: translateX(-50%);
+            }
+            to {
+              transform: translateX(0);
+            }
+          }
+
+          @media (max-width: 640px) {
+            .logo-card {
+              width: 210px;
+            }
+
+            .logo-track {
+              gap: 14px;
+            }
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            .logo-track {
+              animation: none !important;
+            }
+          }
+        `}</style>
+
     </main>
   );
 }
+
+
+
+
+
+
+
+
+
